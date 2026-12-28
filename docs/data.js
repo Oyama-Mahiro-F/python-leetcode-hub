@@ -11,13 +11,223 @@ window.HUB_DATA = {
       title: "Python 基础语法与核心容器",
       summary: "从 C/C++ 平滑切换到 Python，掌握变量、缩进、list/str/dict/set、函数、lambda 与基础类定义。",
       days: [
-        { day: "Day 1", topic: "基础语法、循环、条件与 C/C++ 差异", points: ["动态类型与 4 空格缩进", "无 i++ 用 i += 1", "// 向下取整 vs int(a/b) 向零取整", "if not nums 判空与元组交换 a, b = b, a"] },
-        { day: "Day 2", topic: "列表 list、切片与二维数组", points: ["负下标与切片 nums[l:r] / nums[::-1]", "原地修改 nums[:] = ...", "列表推导式与二维数组 [[0]*n for _ in range(m)]"] },
-        { day: "Day 3", topic: "字符串 str、元组 tuple 与栈入门", points: ["字符串不可变性，拼接用 ''.join(list)", "ord()/chr() 与 ASCII 转换", "用 list 当栈（append/pop）"] },
-        { day: "Day 4", topic: "哈希双雄 dict 与 set", points: ["dict.get(k, 0) 与 in 的 O(1) 查找", "set 去重与集合运算 & | -", "enumerate 同时取下标与值"] },
-        { day: "Day 5", topic: "函数、作用域、排序与 lambda", points: ["对象引用传参与避坑 def f(a=[])", "sort(key=lambda x: x[0])", "嵌套函数与 nonlocal"] },
-        { day: "Day 6", topic: "轻量面向对象与链表基础", points: ["class / __init__ / self", "ListNode 判空 while cur:", "虚拟头节点 dummy = ListNode(0)"] },
-        { day: "Day 7", topic: "Week 1 复习日", points: ["脱离题解盲写本周卡壳的 5 道题", "复盘语法踩坑笔记"] }
+        {
+          day: "Day 1",
+          topic: "基础语法、循环、条件与 C 差异",
+          points: ["动态类型与 4 空格缩进", "无 i++ 用 i += 1", "// 向下取整 vs int(a/b) 向零取整", "if not nums 判空与元组交换 a, b = b, a"],
+          diffs: [
+            "变量无需声明类型（int/double），直接赋值即可；代码块靠冒号 `:` 和 4 空格缩进，不再写 `{}` 和 `;`。",
+            "没有 `i++` / `--i`，自增必须写 `i += 1`；逻辑运算符 `&& / || / !` 改为英文单词 `and / or / not`。",
+            "整除大差异：C 中 `-3 / 2 == -1`（向零取整），Python 中 `-3 // 2 == -2`（向下取整）；需要向零取整写 `int(a / b)`。",
+            "数组自带长度 `len(nums)`，空数组/0/None 均为假，判空直接写 `if not nums:`；交换变量无需临时变量 `tmp`。"
+          ],
+          cCode: `int left = 0;
+if (numsSize == 0) return 0;
+
+for (int right = 0; right < numsSize; right++) {
+    if (nums[right] != 0 && right >= 0) {
+        int tmp = nums[left];
+        nums[left] = nums[right];
+        nums[right] = tmp;
+        left++;
+    }
+}
+// 倒序遍历
+for (int i = n - 1; i >= 0; i--) { ... }`,
+          pyCode: `left = 0
+if not nums: return 0  # 空列表即为 False
+
+for right in range(len(nums)):  # 0 到 len-1
+    if nums[right] != 0 and right >= 0:
+        # 元组解包直接交换，无需 tmp！
+        nums[left], nums[right] = nums[right], nums[left]
+        left += 1               # 没有 left++
+
+# 倒序遍历：range 右边界不包含，所以终点是 -1
+for i in range(n - 1, -1, -1):
+    ...`,
+          watchout: "C 转 Python 第一天最容易手滑敲出 `left++`、`&&` 和漏掉行尾冒号 `:`；另外牢记 `-3 // 2 == -2` 而不是 `-1`！"
+        },
+        {
+          day: "Day 2",
+          topic: "列表 list、切片与二维数组",
+          points: ["负下标与切片 nums[l:r] / nums[::-1]", "原地修改 nums[:] = ...", "列表推导式与二维数组 [[0]*n for _ in range(m)]"],
+          diffs: [
+            "C 用定长数组 `int a[N]` 或 `malloc` 手动管理容量；Python `list` 自动动态扩容，尾部 `append()`/`pop()` 均摊 O(1)。",
+            "支持负下标 `nums[-1]` 取最后一个元素，支持切片 `nums[l:r]`（左闭右开）和一键反转 `nums[::-1]`。",
+            "原地修改函数传入的数组时，直接写 `nums = ...` 只改了局部引用，必须写切片赋值 `nums[:] = ...`。",
+            "二维数组绝不能用 `[[0] * n] * m`（所有行指向同一内存），必须用列表推导式逐行创建。"
+          ],
+          cCode: `// C 开动态二维数组并初始化为 0
+int** dp = malloc(m * sizeof(int*));
+for (int i = 0; i < m; i++) {
+    dp[i] = calloc(n, sizeof(int));
+}
+// 末尾元素与手动翻转数组
+int last = nums[numsSize - 1];
+for (int l = 0, r = numsSize - 1; l < r; l++, r--) {
+    int t = nums[l]; nums[l] = nums[r]; nums[r] = t;
+}`,
+          pyCode: `# 一行创建独立行的 m × n 二维数组
+dp = [[0] * n for _ in range(m)]
+
+# 负下标与切片
+last = nums[-1]              # 最后一个元素
+rev = nums[::-1]             # 返回反转后的新列表
+nums.reverse()               # 原地反转
+
+# 原地轮转数组（LC 189）：切片赋值真正修改实参！
+k %= len(nums)
+nums[:] = nums[-k:] + nums[:-k]`,
+          watchout: "牢记两大列表坑：① 二维数组禁用 `[[0]*n]*m`；② 原地修改实参必须用 `nums[:] = ...` 而不是 `nums = ...`。"
+        },
+        {
+          day: "Day 3",
+          topic: "字符串 str、元组 tuple 与栈入门",
+          points: ["字符串不可变性，拼接用 ''.join(list)", "ord()/chr() 与 ASCII 转换", "用 list 当栈（append/pop）"],
+          diffs: [
+            "C 的字符串是可修改的 `char[]`（以 `'\\0'` 结尾）；Python 的 `str` **不可变**，不能写 `s[0] = 'a'`，修改要先转 `list(s)`。",
+            "字符转 ASCII 偏移：C 直接 `c - 'a'`，Python 字符也是长度为 1 的字符串，必须写 `ord(c) - ord('a')`。",
+            "循环拼接字符串别写 `s += c`（每次复制整串会退化 O(n²)），先 `parts.append(c)` 最后 `''.join(parts)`。",
+            "手写栈无需 C 的 `stk[MAXN]` + `top` 下标，直接用 `list`：`append` 入栈、`pop` 出栈、`stack[-1]` 看栈顶；`tuple` 不可变可做字典键。"
+          ],
+          cCode: `// C 字符串与数组模拟栈
+char stk[10005];
+int top = 0;
+for (int i = 0; s[i] != '\\0'; i++) {
+    int idx = s[i] - 'a';
+    stk[top++] = s[i];       // 入栈
+}
+char peek = stk[top - 1];    // 栈顶
+top--;                       // 出栈`,
+          pyCode: `# Python 用 list 当栈，直接遍历字符
+stk = []
+for c in s:
+    idx = ord(c) - ord('a')  # 字符转 0~25
+    stk.append(c)            # 入栈 O(1)
+
+peek = stk[-1]               # 栈顶
+top_val = stk.pop()          # 弹出 O(1)
+res = ''.join(stk)           # O(n) 拼成字符串
+key = tuple([1, 0, 2])       # tuple 不可变，可作 dict 的 key`,
+          watchout: "千万别对 `str` 做 `s[i] = 'x'`（会报 TypeError），也别在循环里反复 `s += c` 拼大字符串！"
+        },
+        {
+          day: "Day 4",
+          topic: "哈希双雄 dict 与 set",
+          points: ["dict.get(k, 0) 与 in 的 O(1) 查找", "set 去重与集合运算 & | -", "enumerate 同时取下标与值"],
+          diffs: [
+            "C 标准库没有哈希表（刷题常要手写开放寻址或引入 uthash）；Python 内置 `dict`（键值对）和 `set`（集合），查找均为平均 O(1)。",
+            "访问不存在的 key 时 `d[k]` 会抛 `KeyError`，安全读取用 `d.get(k, 0)`，判断存在用 `if k in d:`。",
+            "`set` 除了一行去重 `set(nums)`，还原生支持交集 `a & b`、并集 `a | b`、差集 `a - b`。",
+            "`enumerate(nums)` 可同时拿到下标和值，比 C 的 `for (int i=0; i<n; i++)` + `nums[i]` 更干净。"
+          ],
+          cCode: `// C 两数之和：没哈希表时只能 O(n^2) 暴力或引入 uthash
+for (int i = 0; i < numsSize; i++) {
+    for (int j = i + 1; j < numsSize; j++) {
+        if (nums[i] + nums[j] == target) {
+            ans[0] = i; ans[1] = j;
+            return ans;
+        }
+    }
+}`,
+          pyCode: `# Python 两数之和（LC 1）：dict + enumerate 6 行 O(n)
+seen = {}  # {数值: 下标}
+for i, x in enumerate(nums):
+    need = target - x
+    if need in seen:          # dict 查找平均 O(1)
+        return [seen[need], i]
+    seen[x] = i
+
+# set 一行去重与 O(1) 成员检查
+num_set = set(nums)
+if x - 1 not in num_set: ...`,
+          watchout: "注意 `x in list` 是 O(n) 线性扫描，`x in set` / `x in dict` 才是 O(1)！需要高频判重时一定先转 `set`。"
+        },
+        {
+          day: "Day 5",
+          topic: "函数、作用域、排序与 lambda",
+          points: ["对象引用传参与避坑 def f(a=[])", "sort(key=lambda x: x[0])", "嵌套函数与 nonlocal"],
+          diffs: [
+            "C 排序用 `qsort(arr, n, sizeof(...), cmp)` 要写 `const void*` 强转比较器；Python 一行 `arr.sort(key=lambda x: x[0])` 搞定，且支持元组多关键字排序 `(x[0], -x[1])`。",
+            "Python 允许函数内嵌套 `def dfs():`，修改外层整数等不可变变量只需加 `nonlocal ans`，彻底告别 C 里到处传 `int* ans` 指针！",
+            "函数可直接返回多个值 `return a, b`，调用方 `x, y = f()` 解包，不再需要 C 的输出指针参数。"
+          ],
+          cCode: `// C qsort 比较二维区间 + 指针回传结果
+int cmp(const void* a, const void* b) {
+    int* p1 = *(int**)a;
+    int* p2 = *(int**)b;
+    return p1[0] - p2[0];
+}
+qsort(intervals, n, sizeof(int*), cmp);
+
+void dfs(int u, int* ans) {
+    if (u > *ans) *ans = u;
+}`,
+          pyCode: `# Python 排序：按起点升序、终点降序，一行搞定
+intervals.sort(key=lambda x: (x[0], -x[1]))
+
+# 嵌套函数 + nonlocal，告别指针传参地狱
+def solve(root):
+    ans = 0
+    def dfs(u):
+        nonlocal ans
+        ans = max(ans, u)
+    dfs(10)
+    return ans`,
+          watchout: "永远不要写可变默认参数 `def f(path=[]):`（多次调用会共享同一个列表），需要默认列表请写 `path=None` 再在函数内 `path = []`。"
+        },
+        {
+          day: "Day 6",
+          topic: "轻量面向对象与链表基础",
+          points: ["class / __init__ / self", "ListNode 判空 while cur:", "虚拟头节点 dummy = ListNode(0)"],
+          diffs: [
+            "C 用 `struct ListNode` + `malloc` + `cur->next` + 手动 `free`；Python 用 `class` 定义节点，`ListNode(0)` 直接创建，统一用点号 `cur.next`，自动垃圾回收。",
+            "空指针 `NULL` 在 Python 里是 `None`，判空惯用 `while cur:` 和 `if not head:`。",
+            "设计类题目（如 LC 155 最小栈、LC 146 LRU）只需记住 3 件事：构造函数叫 `__init__(self, ...)`，每个方法首参写 `self`，成员变量挂在 `self.xxx` 上。"
+          ],
+          cCode: `// C 反转链表：struct + 箭头指针 + NULL
+struct ListNode* prev = NULL;
+struct ListNode* cur = head;
+while (cur != NULL) {
+    struct ListNode* nxt = cur->next;
+    cur->next = prev;
+    prev = cur;
+    cur = nxt;
+}
+return prev;`,
+          pyCode: `# Python 反转链表 + 虚拟头节点写法
+prev, cur = None, head
+while cur:
+    nxt = cur.next
+    cur.next = prev
+    prev, cur = cur, nxt
+return prev
+
+# 哨兵节点（合并/删节点防头指针特判）
+dummy = ListNode(0, head)`,
+          watchout: "在类方法内部调用同类的另一个方法或访问属性时，千万别漏写 `self.`（例如 `self.helper()`、`self.stack`）！"
+        },
+        {
+          day: "Day 7",
+          topic: "Week 1 复习日（去“C 味”自检）",
+          points: ["脱离题解盲写本周卡壳的 5 道题", "对照自检表，把 C 风格代码重构成地道 Python"],
+          diffs: [
+            "不需要下标时，把 `for i in range(len(nums)): x = nums[i]` 改成 `for x in nums:`；同时要下标和值用 `enumerate(nums)`。",
+            "把 `if len(arr) == 0:` 改成 `if not arr:`；把 `if a <= x and x < b:` 改成链式比较 `if a <= x < b:`。",
+            "把三行 `tmp` 交换改成 `a, b = b, a`；把 `if cond: x = a else: x = b` 精简为 `x = a if cond else b`。"
+          ],
+          cCode: `// 还在写“C 味 Python”的常见样子：
+for i in range(len(nums)):
+    if nums[i] >= 0 and nums[i] < 10:
+        if len(res) != 0:
+            tmp = a; a = b; b = tmp`,
+          pyCode: `# 地道 Pythonic 写法（面试官看着极舒服）：
+for x in nums:
+    if 0 <= x < 10 and res:
+        a, b = b, a`,
+          watchout: "本周不学新语法！重点是把 Day 1~6 做过的题脱离题解重新敲顺手，把语法内化成条件反射。"
+        }
       ]
     },
     {
@@ -26,12 +236,188 @@ window.HUB_DATA = {
       title: "刷题标准库神器 + ACM 模式",
       summary: "掌握 collections、bisect、heapq、@functools.cache 与国内大厂笔试 ACM 输入输出。",
       days: [
-        { day: "Day 8", topic: "collections 三剑客：deque / Counter / defaultdict", points: ["deque.popleft() O(1) 替代 list.pop(0)", "Counter 词频统计与比较", "defaultdict(list/int) 建图分组免判空"] },
-        { day: "Day 9", topic: "排序进阶与 bisect 二分模块", points: ["统一闭区间二分模板", "bisect_left / bisect_right 对照验证"] },
-        { day: "Day 10", topic: "堆与优先级队列 heapq", points: ["默认小顶堆，大顶堆存 -x", "堆中放对象需加序号 (val, idx, node) 防报错"] },
-        { day: "Day 11", topic: "递归、@functools.cache 与二叉树入门", points: ["@cache 记忆化搜索神器", "sys.setrecursionlimit(10**6)", "二叉树递归思维起步"] },
-        { day: "Day 12", topic: "国内大厂笔试 ACM 模式 I/O", points: ["sys.stdin.read().split() 极速读入", "sys.stdin.readline() 逐行读入", "牛客 ACM 输入输出练习场通关"] },
-        { day: "Day 13-14", topic: "阶段一验收复盘", points: ["抽 8 道 Week 1~2 题目限时盲写", "确保语法零卡顿，正式进入专题攻坚"] }
+        {
+          day: "Day 8",
+          topic: "collections 三剑客：deque / Counter / defaultdict",
+          points: ["deque.popleft() O(1) 替代 list.pop(0)", "Counter 词频统计与比较", "defaultdict(list/int) 建图分组免判空"],
+          diffs: [
+            "队列：C 写 BFS 需手写循环数组队列（维护 `front`/`rear`）；Python 直接 `from collections import deque`，`append` 入队、`popleft()` 出队均 O(1)。",
+            "词频统计：C 开 `int cnt[26] = {0}` 再循环比较；Python 一行 `Counter(s)` 自动计数，且支持直接 `Counter(a) == Counter(b)`。",
+            "建邻接表/分组：C 要手写链表或链式前向星；Python 用 `defaultdict(list)` 直接 `g[u].append(v)`，免去 `if u not in g` 判断。"
+          ],
+          cCode: `// C 写 BFS 队列与词频数组
+Node* q[10005];
+int head = 0, tail = 0;
+q[tail++] = root;
+while (head < tail) {
+    Node* cur = q[head++];
+    ...
+}
+int cnt[26] = {0};
+for (int i = 0; s[i]; i++) cnt[s[i] - 'a']++;`,
+          pyCode: `from collections import deque, Counter, defaultdict
+
+# 1. BFS 队列：O(1) 队头弹出
+q = deque([root])
+while q:
+    cur = q.popleft()  # 严禁用 list.pop(0)！
+
+# 2. 一行词频统计
+cnt = Counter(s)
+
+# 3. 建邻接表免判空
+graph = defaultdict(list)
+graph[u].append(v)`,
+          watchout: "写 BFS 千万别图省事用普通列表 `q.pop(0)`，那是 O(n) 的，大数据量必超时！一律用 `deque.popleft()`。"
+        },
+        {
+          day: "Day 9",
+          topic: "排序进阶与 bisect 二分模块",
+          points: ["统一闭区间二分模板", "bisect_left / bisect_right 对照验证"],
+          diffs: [
+            "C 写二分必须防整数溢出 `mid = l + (r - l) / 2`；Python 整数无限精度永不溢出，直接 `(left + right) // 2`。",
+            "C 的 `bsearch` 只能判存在；Python `bisect_left(a, x)` 找首个 `>= x` 的下标，`bisect_right(a, x)` 找首个 `> x` 的下标（等同 C++ `lower_bound`/`upper_bound`）。",
+            "遇到必须两两比较的排序（如 LC 179 最大数），用 `functools.cmp_to_key(cmp)`，规则和 C 的 `qsort` 回调完全一致。"
+          ],
+          cCode: `// C 手写二分需防 (l + r) 溢出
+int l = 0, r = n - 1;
+while (l <= r) {
+    int mid = l + (r - l) / 2;
+    if (nums[mid] < target) l = mid + 1;
+    else r = mid - 1;
+}
+return l;`,
+          pyCode: `from bisect import bisect_left, bisect_right
+from functools import cmp_to_key
+
+# 库函数一行定位边界（面试仍建议会手写闭区间模板）
+first = bisect_left(nums, target)       # 首个 >= target
+last  = bisect_right(nums, target) - 1  # 末尾 <= target
+
+# 类似 C qsort 的两两自定义比较器（LC 179）
+def cmp(a, b):
+    return -1 if a + b > b + a else 1
+strs.sort(key=cmp_to_key(cmp))`,
+          watchout: "笔试提速可以用 `bisect_left`，但面试手撕二分（如 LC 33 旋转数组）必须掌握手写统一闭区间模板。"
+        },
+        {
+          day: "Day 10",
+          topic: "堆与优先级队列 heapq",
+          points: ["默认小顶堆，大顶堆存 -x", "堆中放对象需加序号 (val, idx, node) 防报错"],
+          diffs: [
+            "C 没有标准库堆，手写上浮/下沉动辄 40 行极易写错下标；Python `heapq` 原地把 `list` 当二叉堆操作，3 个函数搞定一切。",
+            "与 C++ `priority_queue` 默认大顶堆不同，Python `heapq` **默认是小顶堆**；实现大顶堆只需入堆存 `-x`，弹出再取 `-heappop(h)`。",
+            "往堆里塞元组 `(val, node)` 时，若两个节点 `val` 相等，Python 会尝试比较 `node` 导致 `TypeError`，加一个递增序号 `(val, idx, node)` 即可化解。"
+          ],
+          cCode: `// C 无内置堆：要么手写 heapPush / heapPop (40+ 行)，
+// 要么退而求其次用 qsort 全排序 O(n log n)
+void push(int* h, int* sz, int x) {
+    int i = (*sz)++;
+    h[i] = x;
+    while (i > 0 && h[(i - 1) / 2] > h[i]) { ... }
+}`,
+          pyCode: `import heapq
+
+# 1. 小顶堆：O(n) 原地建堆
+h = [5, 1, 8, 3]
+heapq.heapify(h)          # O(n)
+heapq.heappush(h, 2)      # O(log n)
+smallest = heapq.heappop(h)
+
+# 2. 大顶堆技巧：存负数
+max_h = []
+heapq.heappush(max_h, -val)
+largest = -heapq.heappop(max_h)
+
+# 3. 合并 K 个链表（LC 23）防 ListNode 不可比较
+heapq.heappush(h, (node.val, idx, node))`,
+          watchout: "永远记住两句话：① `heapq` 是小顶堆（大顶堆取负）；② 堆里放自定义对象一定加唯一序号 `idx` 垫在中间！"
+        },
+        {
+          day: "Day 11",
+          topic: "递归、@functools.cache 与二叉树入门",
+          points: ["@cache 记忆化搜索神器", "sys.setrecursionlimit(10**6)", "二叉树递归思维起步"],
+          diffs: [
+            "C 写记忆化递归要手动开全局 `memo[]` 数组 + `memset(memo, -1, ...)` + 每次查表/存表；Python 在函数头上加一行 `@cache`，自动缓存所有参数返回值！",
+            "这是 Python 刷 DP 最大的降维打击：先写清晰直白的「递归 + `@cache`」，跑通后再转递推数组，学习门槛比 C/C++ 低十倍。",
+            "C 递归深度受系统栈大小限制；Python 默认限制仅 1000 层，写深树/深图 DFS 前加 `sys.setrecursionlimit(10**6)`。"
+          ],
+          cCode: `// C 手动记忆化递归（爬楼梯）
+int memo[50];
+int dfs(int n) {
+    if (n <= 1) return 1;
+    if (memo[n] != -1) return memo[n];
+    return memo[n] = dfs(n - 1) + dfs(n - 2);
+}
+// 主函数还要先 memset(memo, -1, sizeof(memo));`,
+          pyCode: `from functools import cache
+import sys
+
+sys.setrecursionlimit(10**6)  # 防止深递归爆栈
+
+@cache                        # 一行开启自动记忆化！
+def dfs(n: int) -> int:
+    if n <= 1:
+        return 1
+    return dfs(n - 1) + dfs(n - 2)`,
+          watchout: "带 `@cache` 的函数参数必须是**可哈希（不可变）**的类型（如 `int`、`str`、`tuple`），不能直接传 `list`。"
+        },
+        {
+          day: "Day 12",
+          topic: "国内大厂笔试 ACM 模式 I/O",
+          points: ["sys.stdin.read().split() 极速读入", "sys.stdin.readline() 逐行读入", "牛客 ACM 输入输出练习场通关"],
+          diffs: [
+            "力扣是“核心代码模式”（只填函数），但国内校招/社招笔试（华为/美团/字节/携程等）大量采用 **ACM 模式**，必须自己读标准输入并打印输出。",
+            "C 用 `scanf(\"%d\", &x)` 很快；Python 默认 `input()` 较慢，10⁵ 以上数据推荐 `sys.stdin.read().split()` 一次性全读进来，再用 `iter` 像 `scanf` 一样按需取数！",
+            "大量多行输出别在循环里反复 `print()`，先放进 `out` 列表，最后一次性 `print('\\n'.join(out))`。"
+          ],
+          cCode: `// C ACM 模式标准读入
+int n;
+while (scanf("%d", &n) != EOF) {
+    long long sum = 0;
+    for (int i = 0; i < n; i++) {
+        int x; scanf("%d", &x);
+        sum += x;
+    }
+    printf("%lld\\n", sum);
+}`,
+          pyCode: `import sys
+
+# 方式 1：一次性全读 + 迭代器（最像 scanf，速度最快）
+data = sys.stdin.read().split()
+it = iter(data)
+n = int(next(it))
+nums = [int(next(it)) for _ in range(n)]
+print(sum(nums))
+
+# 方式 2：逐行读入（适合不定组输入）
+for line in sys.stdin:
+    a, b = map(int, line.split())
+    print(a + b)`,
+          watchout: "笔试遇到 Python 莫名 TLE，第一反应检查是否用了大量 `input()` 和循环 `print()`，换成 `sys.stdin.read().split()` 立马快一个数量级。"
+        },
+        {
+          day: "Day 13-14",
+          topic: "阶段一验收与 Python 性能意识",
+          points: ["抽 8 道 Week 1~2 题目限时盲写", "掌握 Python 常数优化原则，正式进入专题攻坚"],
+          diffs: [
+            "C 1 秒大约能跑 10⁸ 次简单循环，Python 解释器约 10⁶~10⁷ 次/秒（同复杂度常数慢 5~10 倍），因此刷题要善用 Python 的 C 层内置加速。",
+            "优先用内置函数（`sum`、`max`、`min`、切片、`Counter`、`''.join`），它们底层全部是 C 实现，速度远超手写 Python `for` 循环。",
+            "到此阶段一结束：你已经把力扣 95% 会用到的 Python 语法全部覆盖，接下来 8 周全力攻坚算法思维！"
+          ],
+          cCode: `// C 手写循环求和非常快
+long long total = 0;
+int mx = INT_MIN;
+for (int i = 0; i < n; i++) {
+    total += nums[i];
+    if (nums[i] > mx) mx = nums[i];
+}`,
+          pyCode: `# Python 尽量把循环交给 C 层内置函数执行！
+total = sum(nums)            # C 层执行，极快
+mx = max(nums)               # C 层执行，极快
+squares = [x * x for x in nums]  # 列表推导比 append 循环快`,
+          watchout: "检验通关标准：看到一道 Easy 题，能在脑中直接浮现 Python 代码，不再先想 C 再逐句翻译！"
+        }
       ]
     },
     {

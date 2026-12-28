@@ -90,6 +90,62 @@
     return out;
   }
 
+  function highlightC(code) {
+    const tokenRe = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\/\/[^\n]*)|\b(int|char|void|long|double|float|struct|const|return|if|else|for|while|sizeof|NULL|EOF|malloc|calloc|free|qsort|scanf|printf|memset|INT_MIN|INT_MAX)\b|\b(\d+)\b/g;
+    let out = "";
+    let last = 0;
+    let m;
+    while ((m = tokenRe.exec(code)) !== null) {
+      if (m.index > last) out += escapeHtml(code.slice(last, m.index));
+      const full = escapeHtml(m[0]);
+      if (m[1]) out += `<span class="tok-str">${full}</span>`;
+      else if (m[2]) out += `<span class="tok-com">${full}</span>`;
+      else if (m[3]) out += `<span class="tok-kw">${full}</span>`;
+      else if (m[4]) out += `<span class="tok-num">${full}</span>`;
+      last = tokenRe.lastIndex;
+    }
+    if (last < code.length) out += escapeHtml(code.slice(last));
+    return out;
+  }
+
+  function formatInlineCode(str) {
+    return escapeHtml(str)
+      .replace(/`([^`]+)`/g, "<code>$1</code>")
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  }
+
+  function renderLessonDetailHtml(dayObj, weekNum, showJumpBtn) {
+    const dayProblems = DATA.problems.filter((p) => p.week === weekNum && p.day === dayObj.day);
+    const jumpBtnHtml =
+      showJumpBtn && dayProblems.length > 0
+        ? `<button class="btn btn-sm btn-primary" data-jump-day-week="${weekNum}" data-jump-day="${dayObj.day}">去刷 ${escapeHtml(dayObj.day)} 的 ${dayProblems.length} 道 Hot 100 →</button>`
+        : "";
+    return `
+      <div class="lesson-panel">
+        <div class="lesson-head">
+          <div>
+            <h4>📖 ${escapeHtml(dayObj.day)} 语法精讲 · ${escapeHtml(dayObj.topic)}（C vs Python）</h4>
+            <p class="panel-sub">结合 C 语言直觉快速掌握今天的 Python 核心语法</p>
+          </div>
+          ${jumpBtnHtml}
+        </div>
+        <ul class="lesson-diffs">
+          ${(dayObj.diffs || []).map((line) => `<li>${formatInlineCode(line)}</li>`).join("")}
+        </ul>
+        <div class="compare-grid">
+          <div>
+            <span class="code-lang-pill lang-c">C 语言写法</span>
+            <pre class="code-box">${highlightC(dayObj.cCode || "")}</pre>
+          </div>
+          <div>
+            <span class="code-lang-pill lang-py">Python 3 写法</span>
+            <pre class="code-box good">${highlightPython(dayObj.pyCode || "")}</pre>
+          </div>
+        </div>
+        ${dayObj.watchout ? `<div class="lesson-watchout">⚠️ <strong>C 程序员注意：</strong>${formatInlineCode(dayObj.watchout)}</div>` : ""}
+      </div>`;
+  }
+
   function showToast(msg) {
     const container = document.getElementById("toast-container");
     const el = document.createElement("div");
@@ -361,6 +417,7 @@
   };
 
   let openNotes = new Set();
+  let selectedLessonByWeek = { 1: "Day 1", 2: "Day 8" };
 
   function renderWeekPills() {
     const wrap = document.getElementById("week-pills");
@@ -378,6 +435,10 @@
     wrap.querySelectorAll(".pill").forEach((btn) => {
       btn.addEventListener("click", () => {
         filters.week = btn.dataset.w === "all" ? "all" : Number(btn.dataset.w);
+        if (/^day\s*\d/i.test(filters.search.trim())) {
+          filters.search = "";
+          document.getElementById("filter-search").value = "";
+        }
         renderPlanView();
       });
     });
@@ -397,25 +458,36 @@
 
     let extraHtml = "";
     if (wObj.days && wObj.days.length > 0) {
+      const activeDayName = selectedLessonByWeek[wObj.week] ?? wObj.days[0].day;
+      const activeDayObj = wObj.days.find((d) => d.day === activeDayName) || null;
       extraHtml = `
         <div class="day-grammar-grid">
           ${wObj.days
             .map((d) => {
               const key = `W${wObj.week}-${d.day}`;
               const checked = state.dayChecks[key] ? "checked" : "";
+              const isSelected = activeDayName === d.day;
               return `
-                <div class="day-grammar-card">
-                  <label class="day-grammar-head">
-                    <input type="checkbox" data-day-check="${key}" ${checked} />
-                    <span>${escapeHtml(d.day)} · ${escapeHtml(d.topic)}</span>
-                  </label>
-                  <ul>
-                    ${d.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
-                  </ul>
+                <div class="day-grammar-card ${isSelected ? "active-lesson" : ""}">
+                  <div>
+                    <label class="day-grammar-head">
+                      <input type="checkbox" data-day-check="${key}" ${checked} />
+                      <span>${escapeHtml(d.day)} · ${escapeHtml(d.topic)}</span>
+                    </label>
+                    <ul>
+                      ${d.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join("")}
+                    </ul>
+                  </div>
+                  <div class="day-card-footer">
+                    <button class="action-chip ${isSelected ? "has-note" : ""}" data-select-lesson="${d.day}">
+                      ${isSelected ? "📖 收起讲解" : "📖 C vs Python 讲解"}
+                    </button>
+                  </div>
                 </div>`;
             })
             .join("")}
-        </div>`;
+        </div>
+        ${activeDayObj ? renderLessonDetailHtml(activeDayObj, wObj.week, false) : ""}`;
     } else if (wObj.week >= 11) {
       const p3Items =
         wObj.week === 11
@@ -461,6 +533,15 @@
         if (cb.checked) state.dayChecks[cb.dataset.dayCheck] = true;
         else delete state.dayChecks[cb.dataset.dayCheck];
         saveState();
+      });
+    });
+
+    area.querySelectorAll("[data-select-lesson]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dayName = btn.dataset.selectLesson;
+        selectedLessonByWeek[wObj.week] =
+          selectedLessonByWeek[wObj.week] === dayName ? "" : dayName;
+        renderWeekContext();
       });
     });
 
@@ -615,8 +696,19 @@
   });
 
   // ---------------- Cheatsheet & Templates View ----------------
-  let activeSubtab = "syntax";
+  let activeSubtab = "daily";
+  let activeDailyIdx = 0;
   let activeTplCat = "全部";
+
+  function getAllDailyLessons() {
+    const list = [];
+    DATA.weeks.forEach((w) => {
+      if (w.days && w.days.length > 0) {
+        w.days.forEach((d) => list.push({ week: w.week, ...d }));
+      }
+    });
+    return list;
+  }
 
   document.querySelectorAll("#cheatsheet-subtabs .subtab").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -630,6 +722,77 @@
 
   function renderCheatsheet() {
     const root = document.getElementById("cheatsheet-content");
+
+    if (activeSubtab === "daily") {
+      const lessons = getAllDailyLessons();
+      const cur = lessons[activeDailyIdx] || lessons[0];
+      root.innerHTML = `
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Week 1 ~ Week 2 每日语法精讲（对照 C 语言）</h2>
+              <p class="panel-sub">共 ${lessons.length} 天，每天 10 分钟看完 C vs Python 核心差异，再直接去刷当天 Hot 100 题目</p>
+            </div>
+          </div>
+          <div class="week-pills" style="margin-bottom:6px;">
+            ${lessons
+              .map(
+                (l, idx) =>
+                  `<button class="pill ${idx === activeDailyIdx ? "active" : ""}" data-daily-idx="${idx}">${escapeHtml(l.day)}</button>`
+              )
+              .join("")}
+          </div>
+          ${renderLessonDetailHtml(cur, cur.week, true)}
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h3>实战对照：把你之前写的 C 题解改写成地道 Python</h3>
+              <p class="panel-sub">来自你本地仓库的 LC 27 / LC 26 原 C 代码与 Hot 100 LC 283 对比</p>
+            </div>
+          </div>
+          ${DATA.day1Compare
+            .map(
+              (item) => `
+              <div style="margin-bottom:18px;">
+                <h4 style="margin:0 0 10px;font-size:14.5px;">${escapeHtml(item.title)}</h4>
+                <div class="compare-grid">
+                  <div>
+                    <span class="code-lang-pill lang-c">C 原写法</span>
+                    <pre class="code-box">${highlightC(item.cCode)}</pre>
+                  </div>
+                  <div>
+                    <span class="code-lang-pill lang-py">地道 Python 3</span>
+                    <pre class="code-box good">${highlightPython(item.pyCode)}</pre>
+                  </div>
+                </div>
+              </div>`
+            )
+            .join("")}
+        </div>`;
+
+      root.querySelectorAll("[data-daily-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeDailyIdx = Number(btn.dataset.dailyIdx);
+          renderCheatsheet();
+        });
+      });
+
+      root.querySelectorAll("[data-jump-day-week]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const wNum = Number(btn.dataset.jumpDayWeek);
+          const dayStr = btn.dataset.jumpDay;
+          filters.week = wNum;
+          filters.search = dayStr;
+          filters.status = "all";
+          selectedLessonByWeek[wNum] = dayStr;
+          document.getElementById("filter-search").value = dayStr;
+          document.getElementById("filter-status").value = "all";
+          switchView("plan");
+        });
+      });
+      return;
+    }
 
     if (activeSubtab === "syntax") {
       root.innerHTML = `
@@ -661,28 +824,6 @@
             </table>
           </div>
         </div>`;
-      return;
-    }
-
-    if (activeSubtab === "day1") {
-      root.innerHTML = DATA.day1Compare
-        .map(
-          (item) => `
-          <div class="panel">
-            <h3 style="margin-bottom:14px;">${escapeHtml(item.title)}</h3>
-            <div class="compare-grid">
-              <div>
-                <div class="compare-label">C / C++ 原写法</div>
-                <pre class="code-box">${escapeHtml(item.cCode)}</pre>
-              </div>
-              <div>
-                <div class="compare-label">地道 Python 3 写法</div>
-                <pre class="code-box good">${highlightPython(item.pyCode)}</pre>
-              </div>
-            </div>
-          </div>`
-        )
-        .join("");
       return;
     }
 

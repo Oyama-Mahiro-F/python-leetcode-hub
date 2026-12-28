@@ -1,0 +1,21 @@
+# Compiled C/C++ binaries
+*.exe
+*.out
+*.o
+*.obj
+*.pdb
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# OS & editor junk
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

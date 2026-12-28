@@ -12,14 +12,185 @@ window.HUB_DATA = {
       summary: "从 C/C++ 平滑切换到 Python，掌握变量、缩进、list/str/dict/set、函数、lambda 与基础类定义。",
       days: [
         {
-          day: "Day 1",
-          topic: "基础语法、循环、条件与 C 差异",
-          points: ["动态类型与 4 空格缩进", "无 i++ 用 i += 1", "// 向下取整 vs int(a/b) 向零取整", "if not nums 判空与元组交换 a, b = b, a"],
+          day: "Day 0",
+          topic: "零基础必看：变量、分支、循环、数组、函数",
+          points: [
+            "变量定义、基本类型与 print 输出",
+            "if / elif / else 缩进与逻辑运算",
+            "for / while 循环与彻底搞懂 range()",
+            "数组（list）创建、读写、增删与遍历",
+            "函数 def 定义与看懂力扣 class Solution"
+          ],
           diffs: [
-            "变量无需声明类型（int/double），直接赋值即可；代码块靠冒号 `:` 和 4 空格缩进，不再写 `{}` 和 `;`。",
-            "没有 `i++` / `--i`，自增必须写 `i += 1`；逻辑运算符 `&& / || / !` 改为英文单词 `and / or / not`。",
+            "这是专门为**完全没写过 Python、但学过 C 语言**的同学准备的 0 基础起步课。把下面 5 个模块敲一遍，你就能看懂并写出基础 Python 程序了！",
+            "本地已同步生成可运行的练手脚本：`python_leetcode/week01_syntax/day00_python_basics.py`，强烈建议边看边运行改数字。"
+          ],
+          sections: [
+            {
+              title: "模块 1：变量、基本类型、注释与输出",
+              desc: "Python 是动态类型语言，**声明变量不需要写 `int` / `double` / `char`**，直接 `变量名 = 值`；行尾**不需要分号 `;`**；注释用 `#`（C 是 `//`）。",
+              cCode: `// C：必须写类型和分号
+int a = 10;
+double pi = 3.14;
+bool ok = true;       // 小写 true / false
+int* p = NULL;        // 空指针
+printf("a=%d, pi=%.2f\\n", a, pi);
+
+// 除法注意：C 里 7 / 2 == 3（整除）`,
+              pyCode: `# Python：直接赋值，自动推断类型，整数永不溢出
+a = 10                # 整数 int
+pi = 3.14             # 浮点 float
+name = "Python"       # 字符串 str（单/双引号都行）
+ok = True             # 布尔 bool（注意首字母大写 True / False）
+p = None              # 空值（相当于 C 的 NULL）
+print(f"a={a}, pi={pi:.2f}")  # f-string 格式化输出
+
+# 除法注意：Python 中 / 是小数除法，// 才是整除！
+x = 7 / 2             # 3.5（小数）
+y = 7 // 2            # 3（整除）
+z = 2 ** 10           # 1024（次方运算符）`
+            },
+            {
+              title: "模块 2：条件分支 if / elif / else（核心是缩进！）",
+              desc: "Python **没有大括号 `{}`**，条件也不需要加小括号 `()`。它靠**行尾冒号 `:`** + **统一 4 空格缩进**来判断哪些代码属于 `if` 块。C 的 `else if` 在 Python 缩写为 `elif`，逻辑运算 `&& / || / !` 改成英文单词 `and / or / not`。",
+              cCode: `int score = 85;
+if (score >= 90) {
+    printf("A\\n");
+} else if (score >= 80 && score < 90) {
+    printf("B\\n");
+} else if (score >= 60 || score == 59) {
+    printf("C\\n");
+} else {
+    printf("D\\n");
+}
+// 三元表达式
+int pass = (score >= 60) ? 1 : 0;`,
+              pyCode: `score = 85
+if score >= 90:
+    print("A")
+elif 80 <= score < 90:      # 支持连写！等价于 score >= 80 and score < 90
+    print("B")
+elif score >= 60 or score == 59:
+    print("C")
+else:
+    print("D")
+
+# 三元表达式（条件放中间）
+passed = 1 if score >= 60 else 0`
+            },
+            {
+              title: "模块 3：循环 for / while（彻底搞懂 range！）",
+              desc: "Python **没有 C 风格的 `for (int i = 0; i < n; i++)`**，也没有 `i++`。需要按数字循环时，固定写 `for i in range(...):`；`range(起点, 终点, 步长)` 永远是**左闭右开（包含起点，不包含终点）**。`break` 和 `continue` 用法和 C 完全一致。",
+              table: [
+                { expr: "range(5)", result: "0, 1, 2, 3, 4", cEquiv: "for (int i = 0; i < 5; i++)" },
+                { expr: "range(1, 5)", result: "1, 2, 3, 4", cEquiv: "for (int i = 1; i < 5; i++)" },
+                { expr: "range(0, 10, 2)", result: "0, 2, 4, 6, 8", cEquiv: "for (int i = 0; i < 10; i += 2)" },
+                { expr: "range(4, -1, -1)", result: "4, 3, 2, 1, 0", cEquiv: "for (int i = 4; i >= 0; i--)" }
+              ],
+              cCode: `// C 的 for 循环与 while 循环
+int sum = 0;
+for (int i = 0; i < 5; i++) {
+    sum += i;
+}
+
+int k = 5;
+while (k > 0) {
+    if (k == 2) break;
+    k--;
+}`,
+              pyCode: `# Python 的 for 循环与 while 循环
+total = 0
+for i in range(5):          # i 依次取 0, 1, 2, 3, 4
+    total += i              # 注意：不能写 total++
+
+k = 5
+while k > 0:
+    if k == 2:
+        break               # break / continue 与 C 完全一样
+    k -= 1                  # 没有 k--，必须写 k -= 1`
+            },
+            {
+              title: "模块 4：数组（Python 叫列表 list）从零上手",
+              desc: "在 Python 中你不需要提前定死数组长度，也不用 `malloc`。用方括号 `[]` 就能建一个可自动扩容的列表 `list`，下标和 C 一样从 `0` 开始，用 `len(nums)` 拿长度，用 `append()` 往末尾加元素，用 `pop()` 删掉末尾元素。",
+              cCode: `// C：必须提前定长度，且函数还要额外传 numsSize
+int nums[3] = {10, 20, 30};
+int zeros[5] = {0};         // 5 个 0
+int n = 3;
+int first = nums[0];
+int last  = nums[n - 1];
+nums[1] = 25;               // 修改下标 1
+
+// 遍历数组
+for (int i = 0; i < n; i++) {
+    printf("%d ", nums[i]);
+}`,
+              pyCode: `# Python：list 自动扩容，自带长度 len()
+empty = []                  # 空数组
+nums = [10, 20, 30]         # 直接初始化
+zeros = [0] * 5             # [0, 0, 0, 0, 0]（创建 n 个 0 的常用写法！）
+n = len(nums)               # 拿长度：3
+first = nums[0]             # 首元素：10
+last  = nums[-1]            # 尾元素：30（-1 就是倒数第 1 个！）
+nums[1] = 25                # 修改下标 1
+
+nums.append(40)             # 末尾追加 -> [10, 25, 30, 40]
+x = nums.pop()              # 末尾弹出 -> x=40, nums=[10, 25, 30]
+
+# 遍历方式 1：直接拿每个元素的值（最常用！）
+for x in nums:
+    print(x)
+
+# 遍历方式 2：按 C 习惯用下标遍历
+for i in range(len(nums)):
+    print(nums[i])`
+            },
+            {
+              title: "模块 5：函数 def 定义与看懂力扣的 class Solution",
+              desc: "定义函数用关键字 `def 函数名(参数):`，返回值用 `return`（不用提前写返回类型）。力扣题目代码框里的 `class Solution:`、`self`、`: list[int]`、`-> int` 一眼看懂，不用被吓到！",
+              cCode: `// C 函数定义与调用
+int add(int a, int b) {
+    return a + b;
+}
+int res = add(3, 5);
+
+// 力扣 C 模板：必须手动传数组指针和长度
+int maxVal(int* nums, int numsSize) {
+    int mx = nums[0];
+    for (int i = 1; i < numsSize; i++) {
+        if (nums[i] > mx) mx = nums[i];
+    }
+    return mx;
+}`,
+              pyCode: `# 1. 普通函数定义与调用
+def add(a, b):
+    return a + b
+
+res = add(3, 5)             # 调用函数 -> 8
+
+# 2. 力扣 Python3 模板拆解（以后每天都会见到！）
+class Solution:             # 力扣规定把函数放进 Solution 类里
+    # self 固定写在第一个参数（代表类实例本身，不用管它）
+    # nums: list[int]  表示“提示你 nums 是整数列表”（不写也能跑）
+    # -> int           表示“提示你返回值是整数”
+    def maxVal(self, nums: list[int]) -> int:
+        mx = nums[0]
+        for x in nums:
+            if x > mx:
+                mx = x
+        return mx`
+            }
+          ],
+          watchout: "刚从 C 转过来只需先盯住 4 条铁律：① 靠 4 空格缩进分代码块，别敲 `{}` 和 `;`；② 没有 `i++`，一律 `i += 1`；③ `range(n)` 是 `0` 到 `n-1`；④ 整除用 `//` 而不是 `/`！"
+        },
+        {
+          day: "Day 1",
+          topic: "运算符细节、真假值判空与双指针入门",
+          points: ["// 向下取整 vs int(a/b) 向零取整", "if not nums 判空", "元组交换 a, b = b, a", "把 C 双指针翻译成 Python"],
+          diffs: [
+            "有了 Day 0 的变量、循环、数组和函数基础，Day 1 重点攻克刷题第一批高频细节：整除差异、判空习惯与无临时变量交换。",
             "整除大差异：C 中 `-3 / 2 == -1`（向零取整），Python 中 `-3 // 2 == -2`（向下取整）；需要向零取整写 `int(a / b)`。",
-            "数组自带长度 `len(nums)`，空数组/0/None 均为假，判空直接写 `if not nums:`；交换变量无需临时变量 `tmp`。"
+            "空值判假：Python 中 `[]`（空列表）、`\"\"`（空串）、`0`、`None` 在 `if` 里都自动当作 `False`，所以判空直接写 `if not nums:`。",
+            "同时交换两个变量：写 `a, b = b, a`，底层会先把右边打包成元组再解包赋值，完全不需要 `int tmp`。"
           ],
           cCode: `int left = 0;
 if (numsSize == 0) return 0;
@@ -50,80 +221,148 @@ for i in range(n - 1, -1, -1):
         },
         {
           day: "Day 2",
-          topic: "列表 list、切片与二维数组",
-          points: ["负下标与切片 nums[l:r] / nums[::-1]", "原地修改 nums[:] = ...", "列表推导式与二维数组 [[0]*n for _ in range(m)]"],
+          topic: "列表 list 进阶：切片、推导式与二维数组",
+          points: ["切片 nums[l:r] / nums[::-1]", "原地修改 nums[:] = ...", "列表推导式从 for 循环演变而来", "二维数组 [[0]*n for _ in range(m)]"],
           diffs: [
-            "C 用定长数组 `int a[N]` 或 `malloc` 手动管理容量；Python `list` 自动动态扩容，尾部 `append()`/`pop()` 均摊 O(1)。",
-            "支持负下标 `nums[-1]` 取最后一个元素，支持切片 `nums[l:r]`（左闭右开）和一键反转 `nums[::-1]`。",
+            "切片 `nums[l:r]` 表示截取下标 `l` 到 `r-1` 的子数组（左闭右开）；省略起点 `nums[:k]` 从头开始，省略终点 `nums[k:]` 到末尾，`nums[::-1]` 返回反转后的新列表。",
+            "列表推导式只是把 `for` 循环压成一行，例如 `[x * 2 for x in nums]` 完全等价于先建空列表再循环 `append(x * 2)`。",
             "原地修改函数传入的数组时，直接写 `nums = ...` 只改了局部引用，必须写切片赋值 `nums[:] = ...`。",
             "二维数组绝不能用 `[[0] * n] * m`（所有行指向同一内存），必须用列表推导式逐行创建。"
           ],
-          cCode: `// C 开动态二维数组并初始化为 0
+          sections: [
+            {
+              title: "基础铺垫：切片 & 列表推导式怎么看懂？",
+              desc: "列表推导式一开始看着陌生，把它拆回你熟悉的 `for` 循环就秒懂了！格式永远是：`[要放进新列表的值 for 变量 in 原列表]`。",
+              cCode: `// C：把数组每个数乘 2 存到新数组
+int res[5];
+for (int i = 0; i < 5; i++) {
+    res[i] = nums[i] * 2;
+}
+// 截取下标 1~3 的子数组也要手写循环拷贝`,
+              pyCode: `# 切片：nums[起点:终点]（左闭右开，不改原列表）
+nums = [10, 20, 30, 40, 50]
+sub  = nums[1:4]            # [20, 30, 40]
+head = nums[:2]             # [10, 20]（从头到下标 1）
+tail = nums[2:]             # [30, 40, 50]（从下标 2 到末尾）
+rev  = nums[::-1]           # [50, 40, 30, 20, 10]
+
+# 普通 for 循环写法：
+res = []
+for x in nums:
+    res.append(x * 2)
+
+# 等价的列表推导式（更简洁，刷题超高频）：
+res = [x * 2 for x in nums]`
+            },
+            {
+              title: "刷题实战：二维数组创建与原地修改实参",
+              desc: "力扣很多题（如杨辉三角 LC 118、DP 表）要建 `m × n` 二维数组，以及原地轮转数组（LC 189）。",
+              cCode: `// C 开动态 m x n 二维数组并初始化为 0
 int** dp = malloc(m * sizeof(int*));
 for (int i = 0; i < m; i++) {
     dp[i] = calloc(n, sizeof(int));
-}
-// 末尾元素与手动翻转数组
-int last = nums[numsSize - 1];
-for (int l = 0, r = numsSize - 1; l < r; l++, r--) {
-    int t = nums[l]; nums[l] = nums[r]; nums[r] = t;
 }`,
-          pyCode: `# 一行创建独立行的 m × n 二维数组
+              pyCode: `# 正确：逐行新建独立的 [0] * n，互不干扰
 dp = [[0] * n for _ in range(m)]
+dp[0][1] = 5  # 只改第 0 行第 1 列
 
-# 负下标与切片
-last = nums[-1]              # 最后一个元素
-rev = nums[::-1]             # 返回反转后的新列表
-nums.reverse()               # 原地反转
-
-# 原地轮转数组（LC 189）：切片赋值真正修改实参！
+# 原地轮转数组（LC 189）：注意左边必须带 [:] 才是原地覆盖！
 k %= len(nums)
-nums[:] = nums[-k:] + nums[:-k]`,
+nums[:] = nums[-k:] + nums[:-k]`
+            }
+          ],
           watchout: "牢记两大列表坑：① 二维数组禁用 `[[0]*n]*m`；② 原地修改实参必须用 `nums[:] = ...` 而不是 `nums = ...`。"
         },
         {
           day: "Day 3",
           topic: "字符串 str、元组 tuple 与栈入门",
-          points: ["字符串不可变性，拼接用 ''.join(list)", "ord()/chr() 与 ASCII 转换", "用 list 当栈（append/pop）"],
+          points: ["字符串定义、下标读取与不可变性", "ord()/chr() 与 ASCII 转换", "拼接用 ''.join(list)", "用 list 当栈（append/pop）"],
           diffs: [
-            "C 的字符串是可修改的 `char[]`（以 `'\\0'` 结尾）；Python 的 `str` **不可变**，不能写 `s[0] = 'a'`，修改要先转 `list(s)`。",
+            "C 的字符串是可修改的 `char[]`（以 `'\\0'` 结尾）；Python 的 `str` **不可变**，可以读 `s[0]`、求长度 `len(s)`、切片 `s[1:4]`，但**不能写 `s[0] = 'a'`**！要改字符需先转成列表 `arr = list(s)`。",
             "字符转 ASCII 偏移：C 直接 `c - 'a'`，Python 字符也是长度为 1 的字符串，必须写 `ord(c) - ord('a')`。",
             "循环拼接字符串别写 `s += c`（每次复制整串会退化 O(n²)），先 `parts.append(c)` 最后 `''.join(parts)`。",
-            "手写栈无需 C 的 `stk[MAXN]` + `top` 下标，直接用 `list`：`append` 入栈、`pop` 出栈、`stack[-1]` 看栈顶；`tuple` 不可变可做字典键。"
+            "手写栈无需 C 的 `stk[MAXN]` + `top` 下标，直接用 `list`：`append` 入栈、`pop` 出栈、`stack[-1]` 看栈顶；`tuple` `(a, b)` 像不可修改的列表，可做字典键。"
           ],
-          cCode: `// C 字符串与数组模拟栈
-char stk[10005];
-int top = 0;
-for (int i = 0; s[i] != '\\0'; i++) {
-    int idx = s[i] - 'a';
-    stk[top++] = s[i];       // 入栈
-}
-char peek = stk[top - 1];    // 栈顶
-top--;                       // 出栈`,
-          pyCode: `# Python 用 list 当栈，直接遍历字符
-stk = []
-for c in s:
-    idx = ord(c) - ord('a')  # 字符转 0~25
-    stk.append(c)            # 入栈 O(1)
+          sections: [
+            {
+              title: "基础铺垫：字符串与元组怎么创建、读取、遍历？",
+              desc: "记住：**字符串在操作上很像“只读的字符列表”**，支持 `len(s)`、`s[i]`、`s[-1]`、`s[::-1]`、`for c in s:`，唯独不能原地改某个字符。",
+              cCode: `char s[] = "hello";
+int n = strlen(s);
+char first = s[0];
+int offset = s[0] - 'a';    // 7
+s[0] = 'H';                 // C 允许直接改字符`,
+              pyCode: `s = "hello"
+n = len(s)                  # 5
+first = s[0]                # 'h'
+offset = ord(s[0]) - ord('a')  # 7（必须用 ord()！）
+# s[0] = 'H'                # 报错！字符串不可变
 
-peek = stk[-1]               # 栈顶
-top_val = stk.pop()          # 弹出 O(1)
-res = ''.join(stk)           # O(n) 拼成字符串
-key = tuple([1, 0, 2])       # tuple 不可变，可作 dict 的 key`,
+# 想修改字符：先转 list -> 改 -> 再 ''.join() 拼回字符串
+chars = list(s)             # ['h', 'e', 'l', 'l', 'o']
+chars[0] = 'H'
+s2 = ''.join(chars)         # "Hello"
+
+# 元组 tuple：用小括号 ()，创建后不能增删改，可以当 dict 的 key
+point = (3, 4)              # 类似轻量结构体`
+            },
+            {
+              title: "刷题实战：用 list 一行模拟栈（LC 20 有效括号）",
+              desc: "在 Python 里不需要单独找 Stack 类，直接用普通 `list` 的尾部操作就是 O(1) 的栈。",
+              cCode: `char stk[10005];
+int top = 0;
+stk[top++] = '(';           // 入栈
+char peek = stk[top - 1];   // 看栈顶
+top--;                      // 出栈
+int isEmpty = (top == 0);`,
+              pyCode: `stk = []
+stk.append('(')             # 入栈 O(1)
+peek = stk[-1]              # 看栈顶（注意先确保 stk 不为空）
+top_val = stk.pop()         # 弹出 O(1)
+is_empty = (not stk)        # 空列表即为 True`
+            }
+          ],
           watchout: "千万别对 `str` 做 `s[i] = 'x'`（会报 TypeError），也别在循环里反复 `s += c` 拼大字符串！"
         },
         {
           day: "Day 4",
-          topic: "哈希双雄 dict 与 set",
-          points: ["dict.get(k, 0) 与 in 的 O(1) 查找", "set 去重与集合运算 & | -", "enumerate 同时取下标与值"],
+          topic: "哈希双雄 dict（字典）与 set（集合）",
+          points: ["dict 创建、存值、取值 get() 与遍历", "set 去重、增删与 O(1) 查找 in", "enumerate 同时取下标与值"],
           diffs: [
-            "C 标准库没有哈希表（刷题常要手写开放寻址或引入 uthash）；Python 内置 `dict`（键值对）和 `set`（集合），查找均为平均 O(1)。",
-            "访问不存在的 key 时 `d[k]` 会抛 `KeyError`，安全读取用 `d.get(k, 0)`，判断存在用 `if k in d:`。",
-            "`set` 除了一行去重 `set(nums)`，还原生支持交集 `a & b`、并集 `a | b`、差集 `a - b`。",
-            "`enumerate(nums)` 可同时拿到下标和值，比 C 的 `for (int i=0; i<n; i++)` + `nums[i]` 更干净。"
+            "C 标准库没有哈希表（刷题常要手写或引入 uthash）；Python 原生内置 `dict`（键值对映射）和 `set`（不重复集合），增删查均为平均 O(1)。",
+            "访问不存在的 key 时 `d[k]` 会直接报错 `KeyError`；安全取值一律用 `d.get(k, 默认值)`，判断是否存在用 `if k in d:`。",
+            "`enumerate(nums)` 可以一次同时拿到下标和元素，是写哈希题（如两数之和）最舒服的遍历方式。"
           ],
-          cCode: `// C 两数之和：没哈希表时只能 O(n^2) 暴力或引入 uthash
-for (int i = 0; i < numsSize; i++) {
+          sections: [
+            {
+              title: "基础铺垫：dict 字典与 set 集合增删查改全演示",
+              desc: "把 `dict` 理解成“可以用任意数字/字符串当下标的超级数组”（花括号 `{键: 值}`）；把 `set` 理解成“只存键、自动去重的口袋”。",
+              cCode: `// C 里只能用普通数组做有限范围映射（如 0~1000）
+int cnt[1005] = {0};
+cnt[42]++;
+if (cnt[42] > 0) { ... }
+// 遇到负数或大数（如 10^9）数组就开不了了！`,
+              pyCode: `# --- 1. dict 字典（任意整数/字符串/元组都能当 key！）---
+d = {}                      # 新建空字典
+d["apple"] = 3              # 存入键值对
+d[1000000000] = 1           # 超大数、负数都能直接存！
+val = d.get("banana", 0)    # 安全读取：不存在就返回 0（不报错）
+if "apple" in d:            # 判断 key 是否存在：平均 O(1)
+    d["apple"] += 1
+for k, v in d.items():      # 遍历所有键值对
+    print(k, v)
+
+# --- 2. set 集合（自动去重 + O(1) 判存在）---
+s = set()                   # 注意：空集合必须写 set()，{} 是空字典！
+s.add(10)                   # 添加
+s.discard(10)               # 安全删除（不存在也不报错）
+num_set = set([1, 2, 2, 3]) # 一行去重 -> {1, 2, 3}
+if 2 in num_set: ...        # 平均 O(1)`
+            },
+            {
+              title: "刷题实战：LC 1 两数之和（enumerate + dict）",
+              desc: "对比 C 暴力 O(n²)，Python 用 `dict` + `enumerate` 6 行做到 O(n)。",
+              cCode: `for (int i = 0; i < numsSize; i++) {
     for (int j = i + 1; j < numsSize; j++) {
         if (nums[i] + nums[j] == target) {
             ans[0] = i; ans[1] = j;
@@ -131,63 +370,112 @@ for (int i = 0; i < numsSize; i++) {
         }
     }
 }`,
-          pyCode: `# Python 两数之和（LC 1）：dict + enumerate 6 行 O(n)
-seen = {}  # {数值: 下标}
-for i, x in enumerate(nums):
+              pyCode: `seen = {}  # {数值: 下标}
+for i, x in enumerate(nums):  # i 是下标，x 是 nums[i]
     need = target - x
-    if need in seen:          # dict 查找平均 O(1)
+    if need in seen:          # O(1) 查找另一半是否出现过
         return [seen[need], i]
-    seen[x] = i
-
-# set 一行去重与 O(1) 成员检查
-num_set = set(nums)
-if x - 1 not in num_set: ...`,
-          watchout: "注意 `x in list` 是 O(n) 线性扫描，`x in set` / `x in dict` 才是 O(1)！需要高频判重时一定先转 `set`。"
+    seen[x] = i`
+            }
+          ],
+          watchout: "两个高频小坑：① 建空集合必须写 `set()`，写 `{}` 建出来的是空字典；② `x in list` 是 O(n)，`x in set/dict` 才是 O(1)！"
         },
         {
           day: "Day 5",
-          topic: "函数、作用域、排序与 lambda",
-          points: ["对象引用传参与避坑 def f(a=[])", "sort(key=lambda x: x[0])", "嵌套函数与 nonlocal"],
+          topic: "函数进阶、lambda 匿名函数与排序",
+          points: ["看懂 lambda 是如何从 def 简写来的", "sort(key=lambda x: x[0]) 排序", "多返回值与嵌套函数 nonlocal"],
           diffs: [
-            "C 排序用 `qsort(arr, n, sizeof(...), cmp)` 要写 `const void*` 强转比较器；Python 一行 `arr.sort(key=lambda x: x[0])` 搞定，且支持元组多关键字排序 `(x[0], -x[1])`。",
-            "Python 允许函数内嵌套 `def dfs():`，修改外层整数等不可变变量只需加 `nonlocal ans`，彻底告别 C 里到处传 `int* ans` 指针！",
-            "函数可直接返回多个值 `return a, b`，调用方 `x, y = f()` 解包，不再需要 C 的输出指针参数。"
+            "C 排序用 `qsort` 要写 `const void*` 指针强转比较器；Python 直接 `arr.sort()`（原地排）或 `sorted(arr)`（返回新列表），配合 `key=lambda` 一行搞定自定义规则。",
+            "`lambda` 并不是神秘语法，它就是“只有一行 `return` 的临时小函数”：`lambda x: x[0]` 完全等价于 `def f(x): return x[0]`。",
+            "Python 允许函数内嵌套 `def dfs():`，修改外层整数等不可变变量加 `nonlocal ans`，彻底告别 C 到处传 `int* ans` 指针！"
           ],
-          cCode: `// C qsort 比较二维区间 + 指针回传结果
+          sections: [
+            {
+              title: "基础铺垫：看懂 lambda 与 sort() 排序",
+              desc: "记住 `sort()` 的 `key=` 参数意思很简单：“排序之前，先用这个函数从每个元素身上提取一个‘比较依据’”。",
+              cCode: `// C qsort 排二维区间，要写一堆指针强转
 int cmp(const void* a, const void* b) {
     int* p1 = *(int**)a;
     int* p2 = *(int**)b;
     return p1[0] - p2[0];
 }
-qsort(intervals, n, sizeof(int*), cmp);
+qsort(intervals, n, sizeof(int*), cmp);`,
+              pyCode: `# 写法 1：先用普通 def 理解 key= 是怎么工作的
+def get_start(interval):
+    return interval[0]
 
-void dfs(int u, int* ans) {
-    if (u > *ans) *ans = u;
-}`,
-          pyCode: `# Python 排序：按起点升序、终点降序，一行搞定
+intervals.sort(key=get_start)
+
+# 写法 2：把上面两行 def 简写成一行 lambda（完全等价！）
+intervals.sort(key=lambda x: x[0])
+
+# 进阶：按第 0 项升序，若相同再按第 1 项降序（加负号！）
 intervals.sort(key=lambda x: (x[0], -x[1]))
-
-# 嵌套函数 + nonlocal，告别指针传参地狱
-def solve(root):
+nums.sort(reverse=True)     # 普通数组从大到小排`
+            },
+            {
+              title: "进阶技巧：函数嵌套与 nonlocal（替代 C 传指针）",
+              desc: "写二叉树/图 DFS 时，把 `dfs` 写在主函数里面，就能直接读取外层的 `nums`、`grid`，不用每次传 5 个参数！",
+              cCode: `void dfs(int u, int* ans) {
+    if (u > *ans) *ans = u;
+}
+int solve() {
+    int ans = 0;
+    dfs(10, &ans);
+    return ans;
+}`,
+              pyCode: `def solve():
     ans = 0
     def dfs(u):
-        nonlocal ans
+        nonlocal ans        # 声明我要修改外层的 ans
         ans = max(ans, u)
     dfs(10)
-    return ans`,
-          watchout: "永远不要写可变默认参数 `def f(path=[]):`（多次调用会共享同一个列表），需要默认列表请写 `path=None` 再在函数内 `path = []`。"
+    return ans`
+            }
+          ],
+          watchout: "永远不要写可变默认参数 `def f(path=[]):`（多次调用会共享同一个列表）；另外注意 `nums.sort()` 返回 `None`，不要写 `a = nums.sort()`！"
         },
         {
           day: "Day 6",
-          topic: "轻量面向对象与链表基础",
-          points: ["class / __init__ / self", "ListNode 判空 while cur:", "虚拟头节点 dummy = ListNode(0)"],
+          topic: "轻量面向对象（对照 C struct）与链表",
+          points: ["对照 C struct 理解 class / __init__ / self", "创建对象与点号访问 cur.next", "None 替代 NULL，虚拟头节点 dummy"],
           diffs: [
-            "C 用 `struct ListNode` + `malloc` + `cur->next` + 手动 `free`；Python 用 `class` 定义节点，`ListNode(0)` 直接创建，统一用点号 `cur.next`，自动垃圾回收。",
-            "空指针 `NULL` 在 Python 里是 `None`，判空惯用 `while cur:` 和 `if not head:`。",
-            "设计类题目（如 LC 155 最小栈、LC 146 LRU）只需记住 3 件事：构造函数叫 `__init__(self, ...)`，每个方法首参写 `self`，成员变量挂在 `self.xxx` 上。"
+            "完全不懂面向对象没关系！刷题时你只需把 Python 的 `class` 当成 **“自带配套函数的 C `struct`”** 就够了。",
+            "`__init__(self, ...)` 就是初始化结构体的构造函数；`self` 代表当前这个结构体变量自己（类似 C 每次把 `struct Node* self` 作为第一个参数传进去）。",
+            "Python 没有 `->` 和 `malloc`/`free`，统一用点号 `.` 访问属性（`cur.val`、`cur.next`），空指针 `NULL` 叫 `None`，垃圾回收自动释放内存。"
           ],
-          cCode: `// C 反转链表：struct + 箭头指针 + NULL
-struct ListNode* prev = NULL;
+          sections: [
+            {
+              title: "基础铺垫：从 C 的 struct 一步看懂 Python class",
+              desc: "仔细看左右两栏的逐行对应关系，你会发现 `class` 其实非常直观！",
+              cCode: `// C：定义结构体 + 手动写初始化函数 + 操作函数
+struct MinStack {
+    int data[1000];
+    int top;
+};
+void init(struct MinStack* self) {
+    self->top = 0;
+}
+void push(struct MinStack* self, int x) {
+    self->data[self->top++] = x;
+}
+// 使用：struct MinStack s; init(&s); push(&s, 5);`,
+              pyCode: `# Python：把结构体数据和函数包在同一个 class 里
+class MinStack:
+    def __init__(self):        # 创建对象时自动调用（相当于 init）
+        self.data = []         # 属性统一挂在 self. 下面
+
+    def push(self, x: int):    # self 由 Python 自动传入！
+        self.data.append(x)
+
+# 使用：类名() 创建对象，调用方法时不用手动传 self
+s = MinStack()
+s.push(5)`
+            },
+            {
+              title: "刷题实战：链表反转与虚拟头节点（LC 206 / 21）",
+              desc: "力扣已帮你定义好 `ListNode(val=0, next=None)`，直接用点号 `.next` 移动指针即可。",
+              cCode: `struct ListNode* prev = NULL;
 struct ListNode* cur = head;
 while (cur != NULL) {
     struct ListNode* nxt = cur->next;
@@ -196,17 +484,18 @@ while (cur != NULL) {
     cur = nxt;
 }
 return prev;`,
-          pyCode: `# Python 反转链表 + 虚拟头节点写法
-prev, cur = None, head
-while cur:
+              pyCode: `prev, cur = None, head
+while cur:                     # 等价于 while cur is not None:
     nxt = cur.next
     cur.next = prev
     prev, cur = cur, nxt
 return prev
 
-# 哨兵节点（合并/删节点防头指针特判）
-dummy = ListNode(0, head)`,
-          watchout: "在类方法内部调用同类的另一个方法或访问属性时，千万别漏写 `self.`（例如 `self.helper()`、`self.stack`）！"
+# 合并/删节点防头指针特判：一行建虚拟头节点
+dummy = ListNode(0, head)`
+            }
+          ],
+          watchout: "在类方法内部访问成员变量或调用同类的其他方法时，**必须加 `self.`**（如 `self.data`、`self.helper()`），漏写会报 NameError！"
         },
         {
           day: "Day 7",
@@ -226,7 +515,7 @@ for i in range(len(nums)):
 for x in nums:
     if 0 <= x < 10 and res:
         a, b = b, a`,
-          watchout: "本周不学新语法！重点是把 Day 1~6 做过的题脱离题解重新敲顺手，把语法内化成条件反射。"
+          watchout: "本周不学新语法！重点是把 Day 0~6 的基础语法和题目脱离参考重新敲顺手，把语法内化成条件反射。"
         }
       ]
     },

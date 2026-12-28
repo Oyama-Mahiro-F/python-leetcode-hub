@@ -91,7 +91,7 @@
   }
 
   function highlightC(code) {
-    const tokenRe = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\/\/[^\n]*)|\b(int|char|void|long|double|float|struct|const|return|if|else|for|while|sizeof|NULL|EOF|malloc|calloc|free|qsort|scanf|printf|memset|INT_MIN|INT_MAX)\b|\b(\d+)\b/g;
+    const tokenRe = /("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(\/\/[^\n]*)|\b(int|char|void|long|double|float|bool|true|false|struct|const|return|if|else|for|while|break|continue|sizeof|strlen|NULL|EOF|malloc|calloc|free|qsort|scanf|printf|memset|INT_MIN|INT_MAX)\b|\b(\d+)\b/g;
     let out = "";
     let last = 0;
     let m;
@@ -120,18 +120,50 @@
       showJumpBtn && dayProblems.length > 0
         ? `<button class="btn btn-sm btn-primary" data-jump-day-week="${weekNum}" data-jump-day="${dayObj.day}">去刷 ${escapeHtml(dayObj.day)} 的 ${dayProblems.length} 道 Hot 100 →</button>`
         : "";
-    return `
-      <div class="lesson-panel">
-        <div class="lesson-head">
-          <div>
-            <h4>📖 ${escapeHtml(dayObj.day)} 语法精讲 · ${escapeHtml(dayObj.topic)}（C vs Python）</h4>
-            <p class="panel-sub">结合 C 语言直觉快速掌握今天的 Python 核心语法</p>
-          </div>
-          ${jumpBtnHtml}
-        </div>
-        <ul class="lesson-diffs">
-          ${(dayObj.diffs || []).map((line) => `<li>${formatInlineCode(line)}</li>`).join("")}
-        </ul>
+
+    let bodyHtml = "";
+    if (dayObj.sections && dayObj.sections.length > 0) {
+      bodyHtml = `
+        <div class="lesson-sections">
+          ${dayObj.sections
+            .map(
+              (sec) => `
+              <div class="lesson-section-card">
+                <h5 class="lesson-sec-title">${escapeHtml(sec.title)}</h5>
+                <p class="lesson-sec-desc">${formatInlineCode(sec.desc)}</p>
+                ${
+                  sec.table
+                    ? `<div class="table-wrap" style="margin-bottom:12px;">
+                        <table class="data-table">
+                          <thead><tr><th>Python range 写法</th><th>实际生成的序列</th><th>等价的 C 语言 for 循环</th></tr></thead>
+                          <tbody>
+                            ${sec.table
+                              .map(
+                                (r) =>
+                                  `<tr><td><code>${escapeHtml(r.expr)}</code></td><td><code>${escapeHtml(r.result)}</code></td><td><code>${escapeHtml(r.cEquiv)}</code></td></tr>`
+                              )
+                              .join("")}
+                          </tbody>
+                        </table>
+                      </div>`
+                    : ""
+                }
+                <div class="compare-grid">
+                  <div>
+                    <span class="code-lang-pill lang-c">C 语言写法</span>
+                    <pre class="code-box">${highlightC(sec.cCode || "")}</pre>
+                  </div>
+                  <div>
+                    <span class="code-lang-pill lang-py">Python 3 写法</span>
+                    <pre class="code-box good">${highlightPython(sec.pyCode || "")}</pre>
+                  </div>
+                </div>
+              </div>`
+            )
+            .join("")}
+        </div>`;
+    } else {
+      bodyHtml = `
         <div class="compare-grid">
           <div>
             <span class="code-lang-pill lang-c">C 语言写法</span>
@@ -141,7 +173,24 @@
             <span class="code-lang-pill lang-py">Python 3 写法</span>
             <pre class="code-box good">${highlightPython(dayObj.pyCode || "")}</pre>
           </div>
+        </div>`;
+    }
+
+    return `
+      <div class="lesson-panel">
+        <div class="lesson-head">
+          <div>
+            <h4>📖 ${escapeHtml(dayObj.day)} 语法精讲 · ${escapeHtml(dayObj.topic)}（C vs Python）</h4>
+            <p class="panel-sub">面向零 Python 基础，结合 C 语言直觉手把手入门</p>
+          </div>
+          ${jumpBtnHtml}
         </div>
+        ${
+          dayObj.diffs && dayObj.diffs.length > 0
+            ? `<ul class="lesson-diffs">${dayObj.diffs.map((line) => `<li>${formatInlineCode(line)}</li>`).join("")}</ul>`
+            : ""
+        }
+        ${bodyHtml}
         ${dayObj.watchout ? `<div class="lesson-watchout">⚠️ <strong>C 程序员注意：</strong>${formatInlineCode(dayObj.watchout)}</div>` : ""}
       </div>`;
   }
@@ -417,7 +466,7 @@
   };
 
   let openNotes = new Set();
-  let selectedLessonByWeek = { 1: "Day 1", 2: "Day 8" };
+  let selectedLessonByWeek = { 1: "Day 0", 2: "Day 8" };
 
   function renderWeekPills() {
     const wrap = document.getElementById("week-pills");
@@ -730,15 +779,15 @@
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2>Week 1 ~ Week 2 每日语法精讲（对照 C 语言）</h2>
-              <p class="panel-sub">共 ${lessons.length} 天，每天 10 分钟看完 C vs Python 核心差异，再直接去刷当天 Hot 100 题目</p>
+              <h2>Python 零基础起步 → Week 2 每日语法精讲（对照 C 语言）</h2>
+              <p class="panel-sub">完全没写过 Python 请先从 <strong>Day 0（变量/分支/循环/数组/函数）</strong> 读起，再按 Day 1 ~ Day 12 每天学一块 + 刷对应 Hot 100</p>
             </div>
           </div>
           <div class="week-pills" style="margin-bottom:6px;">
             ${lessons
               .map(
                 (l, idx) =>
-                  `<button class="pill ${idx === activeDailyIdx ? "active" : ""}" data-daily-idx="${idx}">${escapeHtml(l.day)}</button>`
+                  `<button class="pill ${idx === activeDailyIdx ? "active" : ""}" data-daily-idx="${idx}">${l.day === "Day 0" ? "🚀 Day 0 · 零基础必看" : escapeHtml(l.day)}</button>`
               )
               .join("")}
           </div>

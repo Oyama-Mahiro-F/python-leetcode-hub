@@ -744,6 +744,32 @@ select:focus { border-color: var(--sky); }
 .code-lang-pill.lang-c { background: var(--sky-soft); color: var(--sky); }
 .code-lang-pill.lang-py { background: var(--emerald-soft); color: var(--emerald); }
 
+.lesson-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.lesson-section-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 16px 18px;
+}
+
+.lesson-sec-title {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: var(--text);
+}
+
+.lesson-sec-desc {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
 /* Problem Cards */
 .problem-list {
   display: flex;

@@ -1,92 +1,182 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PyLC 100 · Python & 力扣 Hot 100 个人刷题站</title>
-  <meta name="description" content="C/C++ 转 Python 开发岗 12 周刷题与成长站：LeetCode Hot 100 全题库打卡、笔记、C→Python 速查模板与每日 3 小时专注计时器。" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f14'/%3E%3Cpath d='M9 11l5 5-5 5M16 21h7' stroke='%2310b981' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css" />
+  <meta name="theme-color" content="#3F51B5" />
+  <title>求职刷题站 · 义务教育漏网之鱼</title>
+  <meta name="description" content="义务教育漏网之鱼的 Python 零基础与 LeetCode Hot 100 12 周求职刷题站：交互打卡、笔记、C→Python 每日精讲模板与每日 3 小时专注计时器。" />
+  <link rel="shortcut icon" href="./img/avatar.jpg" />
+  <link rel="stylesheet" href="./styles.css?v=indigo2" />
 </head>
 <body>
-  <!-- Sticky Top Navigation -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand" id="brand-home" role="button" tabindex="0" title="回到总览">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="4 17 10 11 4 5"></polyline>
-            <line x1="12" y1="19" x2="20" y2="19"></line>
-          </svg>
-        </span>
-        <div class="brand-text">
-          <span class="brand-title">PyLC 100</span>
-          <span class="brand-sub">Python · 开发岗刷题站</span>
-        </div>
-      </div>
+  <!-- Fixed Left Material Drawer (matching hexo-theme-indigo aside#menu) -->
+  <aside id="menu" aria-label="侧边导航栏">
+    <div class="menu-inner">
+      <button class="menu-off-btn" id="menu-off" title="收起侧栏" aria-label="收起侧栏">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
 
-      <nav class="nav-tabs" aria-label="主导航">
-        <button class="nav-tab active" data-view="dashboard">
-          <span class="nav-dot"></span>总览
-        </button>
-        <button class="nav-tab" data-view="plan">
-          12周题库 <span class="nav-badge" id="nav-progress-badge">0/100</span>
-        </button>
-        <button class="nav-tab" data-view="cheatsheet">
-          速查与模板
-        </button>
-        <button class="nav-tab" data-view="timer">
-          3h 计时器 <span class="nav-badge timer-pill hidden" id="nav-timer-pill">30:00</span>
-        </button>
-      </nav>
-
-      <div class="topbar-actions">
-        <button class="icon-btn" id="btn-backup" title="导出/导入学习进度备份">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span class="btn-label">备份</span>
-        </button>
-        <button class="icon-btn" id="btn-theme" title="切换深色/浅色模式" aria-label="切换主题">
-          <svg id="icon-sun" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg id="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-        <a class="icon-btn" href="https://github.com/Oyama-Mahiro-F/python-leetcode-hub" target="_blank" rel="noopener" title="GitHub 仓库">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
-    <!-- ==================== VIEW 1: DASHBOARD ==================== -->
-    <section id="view-dashboard" class="view active">
-      <div class="hero-card">
-        <div class="hero-left">
-          <div class="eyebrow">C/C++ → Python · 开发岗 12 周闭环</div>
-          <h1>每天 3 小时，吃透 LeetCode Hot 100</h1>
-          <p class="hero-desc">
-            拒绝死磕与纯看语法课：<strong>30 min 复盘旧题</strong> → <strong>110 min 专题攻坚</strong>（单题 20 分钟无思路看题解）→ <strong>40 min 改写与总结</strong>。
-          </p>
-          <div class="hero-actions">
-            <button class="btn btn-primary" id="hero-go-cheatsheet">🚀 零基础学 Python（对照 C）</button>
-            <button class="btn btn-secondary" id="hero-go-plan">进入 12 周刷题课表</button>
-            <button class="btn btn-ghost" id="hero-go-timer">开启 3h 专注计时</button>
+      <div class="brand-wrap" style="background-image:url(./img/brand.jpg)">
+        <div class="brand">
+          <a href="https://oyama-mahiro-f.github.io/blog/" target="_blank" rel="noopener" class="avatar" title="访问义务教育漏网之鱼's blog">
+            <img src="./img/avatar.jpg" alt="义务教育漏网之鱼" />
+          </a>
+          <div class="introduce">
+            <h5 class="nickname">义务教育漏网之鱼</h5>
+            <a class="mail" href="mailto:614682480@qq.com">614682480@qq.com</a>
           </div>
         </div>
-        <div class="hero-ring-wrap">
+      </div>
+
+      <div class="scroll-wrap">
+        <ul class="nav" id="sidebar-nav">
+          <li class="nav-item active" data-view="dashboard">
+            <button type="button" class="nav-link">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                  <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+              </span>
+              <span class="nav-text">求职总览</span>
+            </button>
+          </li>
+
+          <li class="nav-item" data-view="plan">
+            <button type="button" class="nav-link">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line>
+                  <line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+              </span>
+              <span class="nav-text">12周题库</span>
+              <span class="nav-badge" id="nav-progress-badge">0/100</span>
+            </button>
+          </li>
+
+          <li class="nav-item" data-view="cheatsheet">
+            <button type="button" class="nav-link">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </span>
+              <span class="nav-text">零基础与模板</span>
+            </button>
+          </li>
+
+          <li class="nav-item" data-view="timer">
+            <button type="button" class="nav-link">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </span>
+              <span class="nav-text">3h 专注计时</span>
+              <span class="nav-badge timer-pill hidden" id="nav-timer-pill">30:00</span>
+            </button>
+          </li>
+
+          <li class="nav-sep">站群导航</li>
+
+          <li class="nav-item external">
+            <a class="nav-link" href="https://oyama-mahiro-f.github.io/blog/" target="_blank" rel="noopener">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </span>
+              <span class="nav-text">博客主页</span>
+            </a>
+          </li>
+
+          <li class="nav-item external">
+            <a class="nav-link" href="https://oyama-mahiro-f.github.io/11408-notes-web/" target="_blank" rel="noopener">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                </svg>
+              </span>
+              <span class="nav-text">考研笔记</span>
+            </a>
+          </li>
+
+          <li class="nav-item external">
+            <a class="nav-link" href="https://github.com/Oyama-Mahiro-F/python-leetcode-hub" target="_blank" rel="noopener">
+              <span class="nav-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/>
+                </svg>
+              </span>
+              <span class="nav-text">GitHub</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Mobile Drawer Backdrop -->
+  <div id="menu-mask" class="menu-mask"></div>
+
+  <!-- Main Workspace (matching hexo-theme-indigo main#main) -->
+  <main id="main">
+    <!-- Fixed 56px Indigo Top Bar -->
+    <header class="top-header" id="header">
+      <div class="top-header-inner">
+        <button class="header-icon-btn" id="menu-toggle" title="展开/收起侧栏" aria-label="展开或收起侧栏">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="top-header-title" id="top-header-title">求职刷题站 · Python &amp; Hot 100</div>
+
+        <div class="top-header-actions">
+          <button class="header-pill-btn" id="btn-backup" title="导出/导入学习进度备份">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="btn-label">备份</span>
+          </button>
+
+          <button class="header-icon-btn" id="btn-theme" title="切换深色/浅色模式" aria-label="切换主题">
+            <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Width Material Indigo Content Header Banner -->
+    <header class="content-header">
+      <div class="content-header-inner">
+        <div class="content-header-text">
+          <h1 class="content-title" id="banner-title">义务教育漏网之鱼 · 求职刷题站</h1>
+          <h5 class="content-subtitle" id="banner-subtitle">Python 零基础 → LeetCode Hot 100 · 每天 3 小时开发岗 12 周闭环</h5>
+          <div class="banner-actions">
+            <button class="banner-btn primary" id="hero-go-cheatsheet">🚀 零基础学 Python（对照 C）</button>
+            <button class="banner-btn ghost" id="hero-go-plan">进入 12 周刷题课表</button>
+            <button class="banner-btn ghost" id="hero-go-timer">开启 3h 专注计时</button>
+          </div>
+        </div>
+        <div class="hero-ring-wrap" title="LeetCode Hot 100 完成率">
           <svg class="ring-svg" viewBox="0 0 120 120">
             <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
             <circle class="ring-fill" id="hero-ring-fill" cx="60" cy="60" r="50" stroke-dasharray="314.16" stroke-dashoffset="314.16"></circle>
@@ -97,230 +187,254 @@
           </div>
         </div>
       </div>
+    </header>
 
-      <!-- 4 Key Metric Cards -->
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-head">
-            <span class="stat-label">🔥 Hot 100 进度</span>
-            <span class="stat-tag emerald" id="stat-hot-pct">0%</span>
+    <!-- Centered Material Body Container (960px, matching .container.body-wrap) -->
+    <div class="body-wrap">
+      <!-- ==================== VIEW 1: DASHBOARD ==================== -->
+      <section id="view-dashboard" class="view active">
+        <!-- 4 Key Metric Material Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-head">
+              <span class="stat-label">🔥 Hot 100 进度</span>
+              <span class="stat-tag indigo" id="stat-hot-pct">0%</span>
+            </div>
+            <div class="stat-value"><span id="stat-hot-done">0</span> <small>/ 100 题</small></div>
+            <div class="progress-track"><div class="progress-bar indigo" id="bar-hot" style="width:0%"></div></div>
           </div>
-          <div class="stat-value"><span id="stat-hot-done">0</span> <small>/ 100 题</small></div>
-          <div class="progress-track"><div class="progress-bar emerald" id="bar-hot" style="width:0%"></div></div>
+
+          <div class="stat-card">
+            <div class="stat-head">
+              <span class="stat-label">⭐ 开发补充题</span>
+              <span class="stat-tag cyan" id="stat-dev-pct">0%</span>
+            </div>
+            <div class="stat-value"><span id="stat-dev-done">0</span> <small>/ 15 题</small></div>
+            <div class="progress-track"><div class="progress-bar cyan" id="bar-dev" style="width:0%"></div></div>
+          </div>
+
+          <div class="stat-card clickable" id="card-review-jump" title="点击筛选待二刷题目">
+            <div class="stat-head">
+              <span class="stat-label">📌 待二刷错题</span>
+              <span class="stat-tag pink">点击复习 →</span>
+            </div>
+            <div class="stat-value"><span id="stat-review-count">0</span> <small>题标记</small></div>
+            <div class="stat-sub">遇到卡壳或边界易错题，点星标收录</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-head">
+              <span class="stat-label">⏱️ 今日专注 &amp; 连打</span>
+              <span class="stat-tag green" id="stat-streak">0 天连打</span>
+            </div>
+            <div class="stat-value"><span id="stat-today-min">0</span> <small>/ 180 分钟</small></div>
+            <div class="progress-track"><div class="progress-bar orange" id="bar-today-min" style="width:0%"></div></div>
+          </div>
         </div>
 
-        <div class="stat-card">
-          <div class="stat-head">
-            <span class="stat-label">⭐ 开发补充题</span>
-            <span class="stat-tag sky" id="stat-dev-pct">0%</span>
-          </div>
-          <div class="stat-value"><span id="stat-dev-done">0</span> <small>/ 15 题</small></div>
-          <div class="progress-track"><div class="progress-bar sky" id="bar-dev" style="width:0%"></div></div>
+        <!-- Middle Two-Column Section: Next Up + 35-Day Heatmap -->
+        <div class="dashboard-split">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>下一步推荐（Next Up）</h2>
+                <p class="panel-sub">按 12 周课表顺序自动推荐接下来 4 道未完成题目</p>
+              </div>
+              <button class="btn btn-sm btn-text" id="btn-see-all-plan">查看全部 →</button>
+            </div>
+            <div id="next-up-list" class="next-up-list"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>近 35 天刷题热力图</h2>
+                <p class="panel-sub">自动记录每日打卡题数与学习时长</p>
+              </div>
+              <button class="btn btn-sm btn-secondary" id="btn-quick-log">+30 分钟</button>
+            </div>
+            <div id="heatmap-grid" class="heatmap-grid"></div>
+            <div class="heatmap-legend">
+              <span>少</span>
+              <span class="heat-cell lvl-0"></span>
+              <span class="heat-cell lvl-1"></span>
+              <span class="heat-cell lvl-2"></span>
+              <span class="heat-cell lvl-3"></span>
+              <span class="heat-cell lvl-4"></span>
+              <span>多</span>
+              <span class="heatmap-tip" id="heatmap-hover-tip">悬停方块查看当日记录</span>
+            </div>
+          </article>
         </div>
 
-        <div class="stat-card clickable" id="card-review-jump" title="点击筛选待二刷题目">
-          <div class="stat-head">
-            <span class="stat-label">📌 待二刷错题</span>
-            <span class="stat-tag amber">点击复习 →</span>
-          </div>
-          <div class="stat-value"><span id="stat-review-count">0</span> <small>题标记</small></div>
-          <div class="stat-sub">遇到卡壳或边界易错题，点星标收录</div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-head">
-            <span class="stat-label">⏱️ 今日专注 & 连打</span>
-            <span class="stat-tag emerald" id="stat-streak">0 天连打</span>
-          </div>
-          <div class="stat-value"><span id="stat-today-min">0</span> <small>/ 180 分钟</small></div>
-          <div class="progress-track"><div class="progress-bar amber" id="bar-today-min" style="width:0%"></div></div>
-        </div>
-      </div>
-
-      <!-- Middle Two-Column Section: Next Up + 35-Day Heatmap -->
-      <div class="dashboard-split">
-        <div class="panel">
+        <!-- 12-Week Roadmap Grid -->
+        <article class="panel">
           <div class="panel-header">
             <div>
-              <h2>下一步推荐（Next Up）</h2>
-              <p class="panel-sub">按 12 周课表顺序自动推荐接下来 4 道未完成题目</p>
+              <h2>12 周学习路线图</h2>
+              <p class="panel-sub">点击任意周次卡片，直接进入该周课表与对应题目</p>
             </div>
-            <button class="btn btn-sm btn-ghost" id="btn-see-all-plan">查看全部 →</button>
           </div>
-          <div id="next-up-list" class="next-up-list"></div>
+          <div id="roadmap-grid" class="roadmap-grid"></div>
+        </article>
+      </section>
+
+      <!-- ==================== VIEW 2: 12-WEEK PLAN & PROBLEMS ==================== -->
+      <section id="view-plan" class="view">
+        <article class="panel filter-panel">
+          <div class="week-pills" id="week-pills"></div>
+
+          <div class="filter-controls">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input type="text" id="filter-search" placeholder="搜索题号、题名、专题或 Python 提示（如 LRU / 283 / 堆）..." />
+            </div>
+
+            <select id="filter-scope" aria-label="题单范围">
+              <option value="all">全部题单 (115)</option>
+              <option value="hot100">🔥 仅 Hot 100 (100)</option>
+              <option value="dev">⭐ 仅开发补充 (15)</option>
+            </select>
+
+            <select id="filter-diff" aria-label="难度筛选">
+              <option value="all">全部难度</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+
+            <select id="filter-status" aria-label="完成状态">
+              <option value="all">全部状态</option>
+              <option value="todo">未完成</option>
+              <option value="done">已完成</option>
+              <option value="review">📌 待二刷</option>
+            </select>
+
+            <button class="btn btn-sm btn-text" id="btn-reset-filters">重置</button>
+          </div>
+
+          <div class="filter-summary">
+            <span id="filter-count-text">显示 115 题</span>
+            <span class="filter-hint">提示：点击右侧「笔记」可为每道题写下复杂度与复盘要点，自动保存到本地</span>
+          </div>
+        </article>
+
+        <!-- Week Info Banner & Grammar Checklist -->
+        <div id="week-context-area"></div>
+
+        <!-- Problem Cards List -->
+        <div id="problem-list" class="problem-list"></div>
+      </section>
+
+      <!-- ==================== VIEW 3: CHEATSHEET & TEMPLATES ==================== -->
+      <section id="view-cheatsheet" class="view">
+        <div class="subtabs" id="cheatsheet-subtabs">
+          <button class="subtab active" data-sub="daily">每日语法精讲 (C vs Python)</button>
+          <button class="subtab" data-sub="syntax">语法速查对照表</button>
+          <button class="subtab" data-sub="pitfalls">8 大必避踩坑点</button>
+          <button class="subtab" data-sub="templates">高频算法模板库 (12)</button>
+          <button class="subtab" data-sub="interview">开发面底层八股</button>
         </div>
 
-        <div class="panel">
-          <div class="panel-header">
-            <div>
-              <h2>近 35 天刷题热力图</h2>
-              <p class="panel-sub">自动记录每日打卡题数与学习时长</p>
+        <div id="cheatsheet-content"></div>
+      </section>
+
+      <!-- ==================== VIEW 4: 3H FOCUS TIMER ==================== -->
+      <section id="view-timer" class="view">
+        <div class="timer-layout">
+          <article class="panel timer-main-card">
+            <div class="timer-mode-badge" id="timer-active-label">01 · 热身复盘（30 分钟）</div>
+            <div class="timer-ring-box">
+              <svg class="timer-ring-svg" viewBox="0 0 220 220">
+                <circle class="ring-bg" cx="110" cy="110" r="96"></circle>
+                <circle class="ring-fill" id="timer-ring-fill" cx="110" cy="110" r="96" stroke-dasharray="603.19" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="timer-digits-wrap">
+                <div class="timer-digits" id="timer-display">30:00</div>
+                <div class="timer-sub-hint" id="timer-status-text">准备开始</div>
+              </div>
             </div>
-            <button class="btn btn-sm btn-secondary" id="btn-quick-log">+30 分钟</button>
-          </div>
-          <div id="heatmap-grid" class="heatmap-grid"></div>
-          <div class="heatmap-legend">
-            <span>少</span>
-            <span class="heat-cell lvl-0"></span>
-            <span class="heat-cell lvl-1"></span>
-            <span class="heat-cell lvl-2"></span>
-            <span class="heat-cell lvl-3"></span>
-            <span class="heat-cell lvl-4"></span>
-            <span>多</span>
-            <span class="heatmap-tip" id="heatmap-hover-tip">悬停方块查看当日记录</span>
+
+            <div class="timer-controls">
+              <button class="btn btn-primary btn-lg" id="btn-timer-toggle">开始专注</button>
+              <button class="btn btn-secondary btn-lg" id="btn-timer-reset">重置</button>
+              <button class="btn btn-text btn-lg" id="btn-timer-finish">结束并记入时长</button>
+            </div>
+          </article>
+
+          <div class="timer-side">
+            <article class="panel">
+              <h3>选择每日 3 小时学习时段</h3>
+              <p class="panel-sub">科学切分 180 分钟，保持高专注度且不死磕</p>
+              <div class="preset-list" id="timer-presets">
+                <button class="preset-card active" data-minutes="30" data-label="01 · 热身复盘（30 分钟）">
+                  <div class="preset-top"><strong>01 热身复盘</strong><span>30 min</span></div>
+                  <p>默写昨天卡壳的 1~2 道题，或快速过一遍错题笔记</p>
+                </button>
+                <button class="preset-card" data-minutes="110" data-label="02 · 核心攻坚（110 分钟）">
+                  <div class="preset-top"><strong>02 核心攻坚</strong><span>110 min</span></div>
+                  <p>按本周专题刷 2~3 道新题（单题 20 分钟无思路果断看题解）</p>
+                </button>
+                <button class="preset-card" data-minutes="40" data-label="03 · 提炼改写（40 分钟）">
+                  <div class="preset-top"><strong>03 提炼改写</strong><span>40 min</span></div>
+                  <p>对照高赞 Python3 题解重构代码，记录复杂度与踩坑点</p>
+                </button>
+                <button class="preset-card" data-minutes="20" data-label="⚡ 单题限时倒计时（20 分钟）">
+                  <div class="preset-top"><strong>⚡ 单题限时</strong><span>20 min</span></div>
+                  <p>模拟面试节奏！倒计时结束仍无思路立刻看题解，拒绝硬耗</p>
+                </button>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-header compact">
+                <h3>今日学习进度</h3>
+                <span class="stat-tag indigo" id="timer-today-total">0 / 180 min</span>
+              </div>
+              <div class="progress-track" style="margin-bottom: 14px;">
+                <div class="progress-bar indigo" id="timer-today-bar" style="width: 0%"></div>
+              </div>
+              <div id="today-sessions-list" class="session-list"></div>
+            </article>
           </div>
         </div>
+      </section>
+    </div>
+
+    <!-- Two-Tier Full-Width Indigo Footer (matching hexo-theme-indigo footer.footer) -->
+    <footer class="footer">
+      <div class="footer-top">
+        <p>义务教育漏网之鱼 · PyLC 100 求职刷题站 · 进度存储于浏览器 <code>localStorage</code>，支持右上角「备份」导出 JSON 跨设备同步</p>
       </div>
-
-      <!-- 12-Week Roadmap Grid -->
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h2>12 周学习路线图</h2>
-            <p class="panel-sub">点击任意周次卡片，直接进入该周课表与对应题目</p>
-          </div>
-        </div>
-        <div id="roadmap-grid" class="roadmap-grid"></div>
+      <div class="footer-bottom">
+        <p>
+          <span>义务教育漏网之鱼 &copy; 2026</span>
+          <span>·</span>
+          <a href="https://oyama-mahiro-f.github.io/blog/" target="_blank" rel="noopener">博客主页</a>
+          <span>·</span>
+          <a href="https://oyama-mahiro-f.github.io/11408-notes-web/" target="_blank" rel="noopener">考研笔记</a>
+          <span>·</span>
+          <a href="https://github.com/Oyama-Mahiro-F/python-leetcode-hub" target="_blank" rel="noopener">GitHub</a>
+        </p>
       </div>
-    </section>
-
-    <!-- ==================== VIEW 2: 12-WEEK PLAN & PROBLEMS ==================== -->
-    <section id="view-plan" class="view">
-      <div class="panel filter-panel">
-        <div class="week-pills" id="week-pills"></div>
-
-        <div class="filter-controls">
-          <div class="search-box">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" id="filter-search" placeholder="搜索题号、题名、专题或 Python 提示（如 LRU / 283 / 堆）..." />
-          </div>
-
-          <select id="filter-scope" aria-label="题单范围">
-            <option value="all">全部题单 (115)</option>
-            <option value="hot100">🔥 仅 Hot 100 (100)</option>
-            <option value="dev">⭐ 仅开发补充 (15)</option>
-          </select>
-
-          <select id="filter-diff" aria-label="难度筛选">
-            <option value="all">全部难度</option>
-            <option value="Easy">Easy</option>
-            <option value="Medium">Medium</option>
-            <option value="Hard">Hard</option>
-          </select>
-
-          <select id="filter-status" aria-label="完成状态">
-            <option value="all">全部状态</option>
-            <option value="todo">未完成</option>
-            <option value="done">已完成</option>
-            <option value="review">📌 待二刷</option>
-          </select>
-
-          <button class="btn btn-sm btn-ghost" id="btn-reset-filters">重置</button>
-        </div>
-
-        <div class="filter-summary">
-          <span id="filter-count-text">显示 115 题</span>
-          <span class="filter-hint">提示：点击右侧「笔记」可为每道题写下复杂度与复盘要点，自动保存到本地浏览器</span>
-        </div>
-      </div>
-
-      <!-- Optional Week Info Banner & Grammar Checklist (for W1, W2, W11, W12) -->
-      <div id="week-context-area"></div>
-
-      <!-- Problem List Container -->
-      <div id="problem-list" class="problem-list"></div>
-    </section>
-
-    <!-- ==================== VIEW 3: CHEATSHEET & TEMPLATES ==================== -->
-    <section id="view-cheatsheet" class="view">
-      <div class="subtabs" id="cheatsheet-subtabs">
-        <button class="subtab active" data-sub="daily">每日语法精讲 (C vs Python)</button>
-        <button class="subtab" data-sub="syntax">语法速查对照表</button>
-        <button class="subtab" data-sub="pitfalls">8 大必避踩坑点</button>
-        <button class="subtab" data-sub="templates">高频算法模板库 (12)</button>
-        <button class="subtab" data-sub="interview">开发面底层八股</button>
-      </div>
-
-      <div id="cheatsheet-content"></div>
-    </section>
-
-    <!-- ==================== VIEW 4: 3H FOCUS TIMER ==================== -->
-    <section id="view-timer" class="view">
-      <div class="timer-layout">
-        <div class="panel timer-main-card">
-          <div class="timer-mode-badge" id="timer-active-label">01 · 热身复盘（30 分钟）</div>
-          <div class="timer-ring-box">
-            <svg class="timer-ring-svg" viewBox="0 0 220 220">
-              <circle class="ring-bg" cx="110" cy="110" r="96"></circle>
-              <circle class="ring-fill" id="timer-ring-fill" cx="110" cy="110" r="96" stroke-dasharray="603.19" stroke-dashoffset="0"></circle>
-            </svg>
-            <div class="timer-digits-wrap">
-              <div class="timer-digits" id="timer-display">30:00</div>
-              <div class="timer-sub-hint" id="timer-status-text">准备开始</div>
-            </div>
-          </div>
-
-          <div class="timer-controls">
-            <button class="btn btn-primary btn-lg" id="btn-timer-toggle">开始专注</button>
-            <button class="btn btn-secondary btn-lg" id="btn-timer-reset">重置</button>
-            <button class="btn btn-ghost btn-lg" id="btn-timer-finish">结束并记入时长</button>
-          </div>
-        </div>
-
-        <div class="timer-side">
-          <div class="panel">
-            <h3>选择每日 3 小时学习时段</h3>
-            <p class="panel-sub">科学切分 180 分钟，保持高专注度且不死磕</p>
-            <div class="preset-list" id="timer-presets">
-              <button class="preset-card active" data-minutes="30" data-label="01 · 热身复盘（30 分钟）">
-                <div class="preset-top"><strong>01 热身复盘</strong><span>30 min</span></div>
-                <p>默写昨天卡壳的 1~2 道题，或快速过一遍错题笔记</p>
-              </button>
-              <button class="preset-card" data-minutes="110" data-label="02 · 核心攻坚（110 分钟）">
-                <div class="preset-top"><strong>02 核心攻坚</strong><span>110 min</span></div>
-                <p>按本周专题刷 2~3 道新题（单题 20 分钟无思路果断看题解）</p>
-              </button>
-              <button class="preset-card" data-minutes="40" data-label="03 · 提炼改写（40 分钟）">
-                <div class="preset-top"><strong>03 提炼改写</strong><span>40 min</span></div>
-                <p>对照高赞 Python3 题解重构代码，记录复杂度与踩坑点</p>
-              </button>
-              <button class="preset-card" data-minutes="20" data-label="⚡ 单题限时倒计时（20 分钟）">
-                <div class="preset-top"><strong>⚡ 单题限时</strong><span>20 min</span></div>
-                <p>模拟面试节奏！倒计时结束仍无思路立刻看题解，拒绝硬耗</p>
-              </button>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-header compact">
-              <h3>今日学习进度</h3>
-              <span class="stat-tag emerald" id="timer-today-total">0 / 180 min</span>
-            </div>
-            <div class="progress-track" style="margin-bottom: 14px;">
-              <div class="progress-bar emerald" id="timer-today-bar" style="width: 0%"></div>
-            </div>
-            <div id="today-sessions-list" class="session-list"></div>
-          </div>
-        </div>
-      </div>
-    </section>
+    </footer>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span>PyLC 100 · 为开发岗求职打造的 Python &amp; Hot 100 个人刷题站</span>
-      <span>进度存储于浏览器 <code>localStorage</code>，建议定期使用右上角「备份」导出 JSON 同步多设备</span>
-    </div>
-  </footer>
+  <!-- Pink Material Floating Back-to-Top Button (matching #gotop) -->
+  <button id="gotop" class="gotop-fab" title="返回顶部" aria-label="返回顶部">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
 
   <!-- Backup / Import Modal -->
   <div class="modal-backdrop hidden" id="backup-modal" role="dialog" aria-modal="true" aria-labelledby="backup-modal-title">
     <div class="modal-card">
       <div class="modal-header">
         <h3 id="backup-modal-title">学习进度备份与跨设备同步</h3>
-        <button class="icon-btn" id="btn-close-modal" aria-label="关闭">✕</button>
+        <button class="modal-close-btn" id="btn-close-modal" aria-label="关闭">✕</button>
       </div>
       <p class="modal-desc">
         你的刷题勾选、待二刷标记、题目个人笔记、每日学习时长和热力图全部保存在当前浏览器的本地存储中。切换电脑或手机时，可通过 JSON 文件一键迁移。
@@ -343,7 +457,7 @@
   <!-- Toast Container -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <script src="./data.js"></script>
-  <script src="./app.js"></script>
+  <script src="./data.js?v=indigo2"></script>
+  <script src="./app.js?v=indigo2"></script>
 </body>
 </html>

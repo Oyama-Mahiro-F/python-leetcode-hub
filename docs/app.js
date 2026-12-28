@@ -6,8 +6,27 @@
   "use strict";
 
   const STORAGE_KEY = "pylc100_state_v1";
-  const THEME_KEY = "pylc100_theme";
+  const THEME_KEY = "pylc100_indigo_theme";
   const DATA = window.HUB_DATA;
+
+  const VIEW_BANNERS = {
+    dashboard: {
+      title: "义务教育漏网之鱼 · 求职刷题站",
+      sub: "Python 零基础 → LeetCode Hot 100 · 每天 3 小时开发岗 12 周闭环"
+    },
+    plan: {
+      title: "12 周刷题课表 & Hot 100 题库",
+      sub: "完整覆盖 LeetCode Hot 100 全 100 题 + 15 道开发岗高频补充题，支持打卡与笔记"
+    },
+    cheatsheet: {
+      title: "Python 零基础精讲与算法模板",
+      sub: "对照 C 语言手把手入门（Day 0 ~ Day 14）+ 8 大避坑 + 12 套高频算法模板"
+    },
+    timer: {
+      title: "每日 3 小时三段式专注计时",
+      sub: "30 min 热身复盘 · 110 min 核心攻坚（单题 20 分钟提醒）· 40 min 提炼改写"
+    }
+  };
 
   // ---------------- State ----------------
   function defaultState() {
@@ -226,18 +245,67 @@
     return streak;
   }
 
-  // ---------------- Theme ----------------
+  // ---------------- Theme (Default Light Indigo matching blog) ----------------
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem(THEME_KEY, theme);
-    document.getElementById("icon-sun").classList.toggle("hidden", theme === "dark");
-    document.getElementById("icon-moon").classList.toggle("hidden", theme === "light");
+    document.getElementById("icon-sun").classList.toggle("hidden", theme === "light");
+    document.getElementById("icon-moon").classList.toggle("hidden", theme === "dark");
   }
 
-  applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+  applyTheme(localStorage.getItem(THEME_KEY) || "light");
   document.getElementById("btn-theme").addEventListener("click", () => {
     const cur = document.documentElement.getAttribute("data-theme");
     applyTheme(cur === "dark" ? "light" : "dark");
+  });
+
+  // ---------------- Material Left Drawer & Scroll Effects ----------------
+  const menuEl = document.getElementById("menu");
+  const mainEl = document.getElementById("main");
+  const maskEl = document.getElementById("menu-mask");
+  const headerEl = document.getElementById("header");
+  const gotopEl = document.getElementById("gotop");
+
+  function isMobileViewport() {
+    return window.innerWidth <= 1240;
+  }
+
+  function closeMobileDrawer() {
+    menuEl.classList.remove("show");
+    maskEl.classList.remove("show");
+  }
+
+  document.getElementById("menu-toggle").addEventListener("click", () => {
+    if (isMobileViewport()) {
+      const opening = !menuEl.classList.contains("show");
+      menuEl.classList.toggle("show", opening);
+      maskEl.classList.toggle("show", opening);
+    } else {
+      const hiding = !menuEl.classList.contains("hide");
+      menuEl.classList.toggle("hide", hiding);
+      mainEl.classList.toggle("full", hiding);
+    }
+  });
+
+  document.getElementById("menu-off").addEventListener("click", () => {
+    if (isMobileViewport()) {
+      closeMobileDrawer();
+    } else {
+      menuEl.classList.add("hide");
+      mainEl.classList.add("full");
+    }
+  });
+
+  maskEl.addEventListener("click", closeMobileDrawer);
+
+  window.addEventListener("scroll", () => {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    headerEl.classList.toggle("fixed", y > 80);
+    gotopEl.classList.toggle("show", y > 260);
+  });
+
+  gotopEl.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
   // ---------------- View Navigation ----------------
@@ -246,9 +314,14 @@
     currentView = viewName;
     document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
     document.getElementById(`view-${viewName}`).classList.add("active");
-    document.querySelectorAll(".nav-tab").forEach((t) => {
-      t.classList.toggle("active", t.dataset.view === viewName);
+    document.querySelectorAll("#sidebar-nav .nav-item[data-view]").forEach((item) => {
+      item.classList.toggle("active", item.dataset.view === viewName);
     });
+    const meta = VIEW_BANNERS[viewName] || VIEW_BANNERS.dashboard;
+    document.getElementById("banner-title").textContent = meta.title;
+    document.getElementById("banner-subtitle").textContent = meta.sub;
+    document.getElementById("top-header-title").textContent = meta.title;
+    closeMobileDrawer();
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (viewName === "dashboard") renderDashboard();
     if (viewName === "plan") renderPlanView();
@@ -256,10 +329,9 @@
     if (viewName === "timer") renderTimerSessions();
   }
 
-  document.querySelectorAll(".nav-tab").forEach((btn) => {
-    btn.addEventListener("click", () => switchView(btn.dataset.view));
+  document.querySelectorAll("#sidebar-nav .nav-item[data-view]").forEach((item) => {
+    item.addEventListener("click", () => switchView(item.dataset.view));
   });
-  document.getElementById("brand-home").addEventListener("click", () => switchView("dashboard"));
   document.getElementById("hero-go-plan").addEventListener("click", () => switchView("plan"));
   document.getElementById("hero-go-timer").addEventListener("click", () => switchView("timer"));
   document.getElementById("hero-go-cheatsheet").addEventListener("click", () => switchView("cheatsheet"));
@@ -665,7 +737,7 @@
                     <span class="badge badge-${p.diff.toLowerCase()}">${p.diff}</span>
                     <span class="badge ${p.hot100 ? "badge-hot" : "badge-dev"}">${p.hot100 ? "🔥 Hot 100" : "⭐ 开发补充"}</span>
                     <span class="badge badge-cat">${escapeHtml(p.cat)}</span>
-                    <span class="badge badge-cat">W${p.week}${p.day ? " · " + p.day : ""}</span>
+                    <span class="badge badge-week">W${p.week}${p.day ? " · " + p.day : ""}</span>
                   </div>
                   <div class="problem-tip">💡 ${escapeHtml(p.tip)}</div>
                 </div>

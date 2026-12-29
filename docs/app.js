@@ -12,19 +12,19 @@
   const VIEW_BANNERS = {
     dashboard: {
       title: "义务教育漏网之鱼 · 求职刷题站",
-      sub: "Python 零基础 → LeetCode Hot 100 · 每天 3 小时开发岗 12 周闭环"
+      sub: "Python 零基础 → LeetCode Hot 100 · 每天 3 小时，12 周开发岗刷题计划"
     },
     plan: {
       title: "12 周刷题课表 & Hot 100 题库",
-      sub: "完整覆盖 LeetCode Hot 100 全 100 题 + 15 道开发岗高频补充题，支持打卡与笔记"
+      sub: "收录 LeetCode Hot 100 全 100 题 + 15 道开发岗高频补充题，支持打卡与笔记"
     },
     cheatsheet: {
-      title: "Python 零基础精讲与算法模板",
-      sub: "对照 C 语言手把手入门（Day 0 ~ Day 14）+ 8 大避坑 + 12 套高频算法模板"
+      title: "Python 零基础语法与算法模板",
+      sub: "对照 C 语言入门（Day 0 ~ Day 14）· 常见易错点 · 12 套常用算法模板"
     },
     timer: {
-      title: "每日 3 小时三段式专注计时",
-      sub: "30 min 热身复盘 · 110 min 核心攻坚（单题 20 分钟提醒）· 40 min 提炼改写"
+      title: "每日 3 小时专注计时",
+      sub: "30 min 复盘 · 110 min 刷题（单题 20 分钟提醒）· 40 min 整理总结"
     }
   };
 
@@ -202,8 +202,8 @@
       <div class="lesson-panel">
         <div class="lesson-head">
           <div>
-            <h4>📖 ${escapeHtml(dayObj.day)} 语法精讲 · ${escapeHtml(dayObj.topic)}（C vs Python）</h4>
-            <p class="panel-sub">面向零 Python 基础，结合 C 语言直觉手把手入门</p>
+            <h4>📖 ${escapeHtml(dayObj.day)} · ${escapeHtml(dayObj.topic)}（C vs Python）</h4>
+            <p class="panel-sub">面向零 Python 基础，对照 C 语言写法来理解</p>
           </div>
           ${jumpBtnHtml}
         </div>
@@ -213,7 +213,7 @@
             : ""
         }
         ${bodyHtml}
-        ${dayObj.watchout ? `<div class="lesson-watchout">⚠️ <strong>C 程序员注意：</strong>${formatInlineCode(dayObj.watchout)}</div>` : ""}
+        ${dayObj.watchout ? `<div class="lesson-watchout"><strong>注意：</strong>${formatInlineCode(dayObj.watchout)}</div>` : ""}
       </div>`;
   }
 
@@ -894,15 +894,15 @@
         <div class="panel">
           <div class="panel-header">
             <div>
-              <h2>Python 零基础起步 → Week 2 每日语法精讲（对照 C 语言）</h2>
-              <p class="panel-sub">完全没写过 Python 请先从 <strong>Day 0（变量/分支/循环/数组/函数/哈希表）</strong> 读起，再按 Day 1 ~ Day 12 每天学一块 + 刷对应 Hot 100</p>
+              <h2>Python 零基础 → Week 2 每日语法对照（C vs Python）</h2>
+              <p class="panel-sub">没写过 Python 可以先看 <strong>Day 0（变量/分支/循环/数组/函数/哈希表）</strong>，之后按 Day 1 ~ Day 12 边看边刷对应的 Hot 100 题</p>
             </div>
           </div>
           <div class="week-pills" style="margin-bottom:6px;">
             ${lessons
               .map(
                 (l, idx) =>
-                  `<button class="pill ${idx === activeDailyIdx ? "active" : ""}" data-daily-idx="${idx}">${l.day === "Day 0" ? "🚀 Day 0 · 零基础必看" : `${escapeHtml(l.day)}${l.short ? " · " + escapeHtml(l.short) : ""}`}</button>`
+                  `<button class="pill ${idx === activeDailyIdx ? "active" : ""}" data-daily-idx="${idx}">${l.day === "Day 0" ? "Day 0 · 零基础入门" : `${escapeHtml(l.day)}${l.short ? " · " + escapeHtml(l.short) : ""}`}</button>`
               )
               .join("")}
           </div>
@@ -970,7 +970,7 @@
           <div class="table-wrap">
             <table class="data-table">
               <thead>
-                <tr><th>场景</th><th>C / C++</th><th>Python 3</th><th>避坑提示</th></tr>
+                <tr><th>场景</th><th>C / C++</th><th>Python 3</th><th>说明</th></tr>
               </thead>
               <tbody>
                 ${DATA.syntaxCompare

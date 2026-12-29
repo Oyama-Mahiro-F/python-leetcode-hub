@@ -13,19 +13,19 @@ window.HUB_DATA = {
       days: [
         {
           day: "Day 0",
-          short: "零基础必看",
-          topic: "零基础必看：变量、分支、循环、数组、函数、哈希表",
+          short: "零基础入门",
+          topic: "零基础入门：变量、分支、循环、数组、函数、哈希表",
           points: [
             "变量定义、基本类型与 print 输出",
             "if / elif / else 缩进与逻辑运算",
-            "for / while 循环与彻底搞懂 range()",
+            "for / while 循环与 range() 用法",
             "数组（list）创建、读写、增删与遍历",
-            "函数 def 定义与看懂力扣 class Solution",
-            "哈希表（dict 字典 & set 集合）零基础入门"
+            "函数 def 定义与力扣 class Solution 结构",
+            "哈希表（dict 字典与 set 集合）基础"
           ],
           diffs: [
-            "这是专门为**完全没写过 Python、但学过 C 语言**的同学准备的 0 基础起步课。把下面 6 个模块敲一遍，你就能看懂并写出基础 Python 刷题代码了！",
-            "本地已同步生成可运行的练手脚本：`python_leetcode/week01_syntax/day00_python_basics.py`，强烈建议边看边运行改数字。"
+            "针对学过 C 语言、之前没写过 Python 的情况整理的入门内容，把下面 6 块过一遍就能开始写基础题目。",
+            "本地也放了一份可直接运行的练习脚本：`python_leetcode/week01_syntax/day00_python_basics.py`，可以边跑边改着试。"
           ],
           sections: [
             {
@@ -53,7 +53,7 @@ y = 7 // 2            # 3（整除）
 z = 2 ** 10           # 1024（次方运算符）`
             },
             {
-              title: "模块 2：条件分支 if / elif / else（核心是缩进！）",
+              title: "模块 2：条件分支 if / elif / else（缩进规则）",
               desc: "Python **没有大括号 `{}`**，条件也不需要加小括号 `()`。它靠**行尾冒号 `:`** + **统一 4 空格缩进**来判断哪些代码属于 `if` 块。C 的 `else if` 在 Python 缩写为 `elif`，逻辑运算 `&& / || / !` 改成英文单词 `and / or / not`。",
               cCode: `int score = 85;
 if (score >= 90) {
@@ -81,7 +81,7 @@ else:
 passed = 1 if score >= 60 else 0`
             },
             {
-              title: "模块 3：循环 for / while（彻底搞懂 range！）",
+              title: "模块 3：循环 for / while 与 range()",
               desc: "Python **没有 C 风格的 `for (int i = 0; i < n; i++)`**，也没有 `i++`。需要按数字循环时，固定写 `for i in range(...):`；`range(起点, 终点, 步长)` 永远是**左闭右开（包含起点，不包含终点）**。`break` 和 `continue` 用法和 C 完全一致。",
               table: [
                 { expr: "range(5)", result: "0, 1, 2, 3, 4", cEquiv: "for (int i = 0; i < 5; i++)" },
@@ -147,8 +147,8 @@ for i in range(len(nums)):
     print(nums[i])`
             },
             {
-              title: "模块 5：函数 def 定义与看懂力扣的 class Solution",
-              desc: "定义函数用关键字 `def 函数名(参数):`，返回值用 `return`（不用提前写返回类型）。力扣题目代码框里的 `class Solution:`、`self`、`: list[int]`、`-> int` 一眼看懂，不用被吓到！",
+              title: "模块 5：函数 def 定义与力扣的 class Solution",
+              desc: "定义函数用 `def 函数名(参数):`，返回值用 `return`（不需要提前写返回类型）。下面顺便拆解一下力扣默认的 `class Solution:`、`self`、`: list[int]` 和 `-> int`。",
               cCode: `// C 函数定义与调用
 int add(int a, int b) {
     return a + b;
@@ -182,8 +182,8 @@ class Solution:             # 力扣规定把函数放进 Solution 类里
         return mx`
             },
             {
-              title: "模块 6：哈希表（Python 的 dict 字典 & set 集合）零基础入门",
-              desc: "C 语言里没有内置哈希表，遇到“查一个数出现过没有 / 统计每个数出现了几次”往往束手无策；而 Python **原生自带两种哈希表**，增删查平均都是 **O(1)**，是刷力扣 Hot 100 最强神器！① **`dict`（字典）**：存 `键 -> 值` 映射（花括号 `{}`），像“可以用任意整数、负数、字符串当下标的超级数组”；② **`set`（集合）**：只存不重复的键，用来 O(1) 判重或查找。",
+              title: "模块 6：哈希表（dict 字典与 set 集合）基础",
+              desc: "C 语言里没有内置哈希表，查某元素是否存在或统计次数不太方便；Python **内置了两种哈希表**，增删查平均都是 **O(1)**，刷题用得最多：① **`dict`（字典）**：存 `键 -> 值` 映射（花括号 `{}`），类似可以用整数、负数或字符串当下标的数组；② **`set`（集合）**：只存不重复的键，用来 O(1) 去重和查找。",
               cCode: `// C 语言无内置哈希表：
 // 只能用普通数组做小范围非负整数计数（遇到负数或 10^9 就爆了）
 int cnt[1005] = {0};
@@ -215,7 +215,7 @@ if 10 in seen:              # 查找 O(1)（比 list 的 O(n) 快得多！）
     print("10 在集合里")`
             }
           ],
-          watchout: "刚从 C 转过来只需先盯住 5 条铁律：① 靠 4 空格缩进分代码块，别敲 `{}` 和 `;`；② 没有 `i++`，一律 `i += 1`；③ `range(n)` 是 `0` 到 `n-1`；④ 整除用 `//` 而不是 `/`；⑤ 建空字典用 `{}`，建空集合必须用 `set()`！"
+          watchout: "刚从 C 转过来容易忘的 5 点：① 靠 4 空格缩进分代码块，不用 `{}` 和 `;`；② 没有 `i++`，写 `i += 1`；③ `range(n)` 是 `0` 到 `n-1`；④ 整除用 `//` 而不是 `/`；⑤ 空字典是 `{}`，空集合要写 `set()`。"
         },
         {
           day: "Day 1",
@@ -253,7 +253,7 @@ for right in range(len(nums)):  # 0 到 len-1
 # 倒序遍历：range 右边界不包含，所以终点是 -1
 for i in range(n - 1, -1, -1):
     ...`,
-          watchout: "C 转 Python 第一天最容易手滑敲出 `left++`、`&&` 和漏掉行尾冒号 `:`；另外牢记 `-3 // 2 == -2` 而不是 `-1`！"
+          watchout: "刚开始写容易手滑敲出 `left++`、`&&` 或漏掉行尾冒号 `:`；另外注意 `-3 // 2 == -2`，不是 `-1`。"
         },
         {
           day: "Day 2",
@@ -268,8 +268,8 @@ for i in range(n - 1, -1, -1):
           ],
           sections: [
             {
-              title: "基础铺垫：切片 & 列表推导式怎么看懂？",
-              desc: "列表推导式一开始看着陌生，把它拆回你熟悉的 `for` 循环就秒懂了！格式永远是：`[要放进新列表的值 for 变量 in 原列表]`。",
+              title: "基础部分：切片与列表推导式",
+              desc: "列表推导式拆开看其实就是把普通 `for` 循环写成一行，格式是 `[放入新列表的值 for 变量 in 原列表]`。",
               cCode: `// C：把数组每个数乘 2 存到新数组
 int res[5];
 for (int i = 0; i < 5; i++) {
@@ -308,7 +308,7 @@ k %= len(nums)
 nums[:] = nums[-k:] + nums[:-k]`
             }
           ],
-          watchout: "牢记两大列表坑：① 二维数组禁用 `[[0]*n]*m`；② 原地修改实参必须用 `nums[:] = ...` 而不是 `nums = ...`。"
+          watchout: "列表容易出错的两处：① 二维数组不要写 `[[0]*n]*m`；② 原地修改实参要用 `nums[:] = ...` 而不是 `nums = ...`。"
         },
         {
           day: "Day 3",
@@ -323,8 +323,8 @@ nums[:] = nums[-k:] + nums[:-k]`
           ],
           sections: [
             {
-              title: "基础铺垫：字符串与元组怎么创建、读取、遍历？",
-              desc: "记住：**字符串在操作上很像“只读的字符列表”**，支持 `len(s)`、`s[i]`、`s[-1]`、`s[::-1]`、`for c in s:`，唯独不能原地改某个字符。",
+              title: "基础部分：字符串与元组的常用操作",
+              desc: "字符串可以当成“只读的字符列表”来用，支持 `len(s)`、`s[i]`、`s[-1]`、`s[::-1]`、`for c in s:`，只是不能原地改某个字符。",
               cCode: `char s[] = "hello";
 int n = strlen(s);
 char first = s[0];
@@ -360,27 +360,27 @@ top_val = stk.pop()         # 弹出 O(1)
 is_empty = (not stk)        # 空列表即为 True`
             }
           ],
-          watchout: "千万别对 `str` 做 `s[i] = 'x'`（会报 TypeError），也别在循环里反复 `s += c` 拼大字符串！"
+          watchout: "不能对 `str` 做 `s[i] = 'x'`（会报 TypeError），也尽量不要在循环里用 `s += c` 拼接长字符串。"
         },
         {
           day: "Day 4",
           short: "哈希表",
-          topic: "哈希表完全指南：dict（字典）与 set（集合）",
+          topic: "哈希表：dict（字典）与 set（集合）",
           points: [
-            "哈希表原理与 dict/set 增删查改全操作",
-            "哪些类型能当 Key（tuple 行、list 不行）",
-            "Hot 100 三大哈希套路：配对查找 / 分组计数 / 集合判重"
+            "dict / set 常用操作与复杂度",
+            "哪些类型可以当 Key（tuple 可以、list 不行）",
+            "Hot 100 常见哈希写法：配对查找 / 分组计数 / 集合判重"
           ],
           diffs: [
-            "C 标准库没有哈希表（刷题常要手写开放寻址或引入 uthash）；Python 原生内置 **`dict`（哈希映射）** 和 **`set`（哈希集合）**，底层是开放寻址法哈希表，增删查均为平均 **O(1)**。",
-            "直接读不存在的键 `d[k]` 会抛 `KeyError`；安全取值一律用 `d.get(k, 0)`，判断存在用 `if k in d:`，安全删除用 `d.pop(k, None)` 或 `s.discard(x)`。",
-            "能放进 `dict` 的键或 `set` 的元素必须是**不可变（可哈希）**类型：`int`、`str`、`tuple` ✅；可变类型 `list`、`dict`、`set` ❌（需先转 `tuple(arr)`）。",
-            "`enumerate(nums)` 可以一次同时拿到下标和元素，搭配哈希表写力扣题极其丝滑。"
+            "C 标准库没有哈希表（刷题常要手写或引入 uthash）；Python 内置了 **`dict`（哈希映射）** 和 **`set`（哈希集合）**，底层是开放寻址法哈希表，增删查平均都是 **O(1)**。",
+            "直接读不存在的键 `d[k]` 会抛 `KeyError`；更安全的写法是用 `d.get(k, 0)`，判断存在用 `if k in d:`，安全删除用 `d.pop(k, None)` 或 `s.discard(x)`。",
+            "能放进 `dict` 的键或 `set` 的元素必须是**不可变（可哈希）**类型：`int`、`str`、`tuple` 可以；`list`、`dict`、`set` 不行（需先转 `tuple(arr)`）。",
+            "`enumerate(nums)` 可以一次同时拿到下标和元素，搭配哈希表写起来比较顺手。"
           ],
           sections: [
             {
-              title: "模块 1：哈希表（dict & set）常用操作与复杂度速查",
-              desc: "记住一个核心原则：**只要题目反复在问“某元素出现过没 / 对应下标或次数是多少”，第一时间把 `O(n)` 查找换成 `dict` 或 `set` 的 `O(1)` 哈希表！**",
+              title: "模块 1：dict 与 set 常用操作和复杂度",
+              desc: "题目里如果反复需要查“某个值有没有出现过 / 对应的下标或次数”，通常都可以用 `dict` 或 `set` 把 `O(n)` 查找降到 `O(1)`。",
               tableHeaders: ["操作需求", "Python 哈希表写法", "时间复杂度"],
               table: [
                 { expr: "新建空字典 / 空集合", result: "d = {}  /  s = set()", cEquiv: "O(1)" },
@@ -394,7 +394,7 @@ is_empty = (not stk)        # 空列表即为 True`
 int cnt[1005] = {0};
 cnt[42]++;
 if (cnt[42] > 0) { ... }
-// 遇到负数、10^9 大数或字符串当键，数组就彻底开不了了！`,
+// 遇到负数、10^9 大数或字符串当键，数组就开不了了`,
               pyCode: `# --- 1. dict 字典（任意不可变对象都能当 key！）---
 d = {}                      # 新建空字典
 d["apple"] = 3              # 存入键值对
@@ -434,8 +434,8 @@ counts = [1, 0, 2]
 mp[tuple(counts)] = "ok"    # 转成 tuple 就完美解决！`
             },
             {
-              title: "模块 3：Hot 100 哈希表三大核心模板（LC 1 / 49 / 128）",
-              desc: "吃透下面这 3 段代码，力扣 80% 的哈希表题你都能直接套出 O(n) 最优解！",
+              title: "模块 3：Hot 100 哈希表常见写法（LC 1 / 49 / 128）",
+              desc: "力扣里大部分哈希表题都是下面 3 种常见写法的变形：",
               cCode: `// C 两数之和（无哈希表时只能 O(n^2) 双重循环）
 for (int i = 0; i < numsSize; i++) {
     for (int j = i + 1; j < numsSize; j++) {
@@ -467,7 +467,7 @@ for x in num_set:
             cur += 1`
             }
           ],
-          watchout: "三个高频坑：① 建空集合必须写 `set()`，写 `{}` 是空字典；② `x in list` 是 O(n)，`x in set/dict` 才是 O(1)；③ `list` 不能当字典的 key，必须先转 `tuple(lst)`！"
+          watchout: "容易出错的 3 点：① 空集合写 `set()`，写 `{}` 是空字典；② `x in list` 是 O(n)，`x in set/dict` 才是 O(1)；③ `list` 不能当字典的 key，需先转 `tuple(lst)`。"
         },
         {
           day: "Day 5",
@@ -477,7 +477,7 @@ for x in num_set:
           diffs: [
             "C 排序用 `qsort` 要写 `const void*` 指针强转比较器；Python 直接 `arr.sort()`（原地排）或 `sorted(arr)`（返回新列表），配合 `key=lambda` 一行搞定自定义规则。",
             "`lambda` 并不是神秘语法，它就是“只有一行 `return` 的临时小函数”：`lambda x: x[0]` 完全等价于 `def f(x): return x[0]`。",
-            "Python 允许函数内嵌套 `def dfs():`，修改外层整数等不可变变量加 `nonlocal ans`，彻底告别 C 到处传 `int* ans` 指针！"
+            "Python 允许函数内嵌套 `def dfs():`，修改外层整数等不可变变量加 `nonlocal ans`，不用像 C 那样到处传 `int* ans` 指针。"
           ],
           sections: [
             {
@@ -523,7 +523,7 @@ int solve() {
     return ans`
             }
           ],
-          watchout: "永远不要写可变默认参数 `def f(path=[]):`（多次调用会共享同一个列表）；另外注意 `nums.sort()` 返回 `None`，不要写 `a = nums.sort()`！"
+          watchout: "不要把可变对象写成默认参数 `def f(path=[]):`（多次调用会共用同一个列表）；另外 `nums.sort()` 是原地排序，返回值是 `None`，别写 `a = nums.sort()`。"
         },
         {
           day: "Day 6",
@@ -586,13 +586,13 @@ return prev
 dummy = ListNode(0, head)`
             }
           ],
-          watchout: "在类方法内部访问成员变量或调用同类的其他方法时，**必须加 `self.`**（如 `self.data`、`self.helper()`），漏写会报 NameError！"
+          watchout: "在类方法里访问成员变量或调用同类的其他方法时，要加上 `self.`（如 `self.data`、`self.helper()`），漏写会报 NameError。"
         },
         {
           day: "Day 7",
           short: "复盘",
-          topic: "Week 1 复习日（去“C 味”自检）",
-          points: ["脱离题解盲写本周卡壳的 5 道题", "对照自检表，把 C 风格代码重构成地道 Python"],
+          topic: "Week 1 复习与写法整理",
+          points: ["脱离题解重写本周卡壳的 5 道题", "整理常见写法差异，少写冗余代码"],
           diffs: [
             "不需要下标时，把 `for i in range(len(nums)): x = nums[i]` 改成 `for x in nums:`；同时要下标和值用 `enumerate(nums)`。",
             "把 `if len(arr) == 0:` 改成 `if not arr:`；把 `if a <= x and x < b:` 改成链式比较 `if a <= x < b:`。",
@@ -607,20 +607,20 @@ for i in range(len(nums)):
 for x in nums:
     if 0 <= x < 10 and res:
         a, b = b, a`,
-          watchout: "本周不学新语法！重点是把 Day 0~6 的基础语法和题目脱离参考重新敲顺手，把语法内化成条件反射。"
+          watchout: "这天不学新语法，把 Day 0~6 做过的题脱离参考再敲一遍，巩固手感。"
         }
       ]
     },
     {
       week: 2,
       stage: "阶段一 · 标准库与 ACM",
-      title: "刷题标准库神器 + ACM 模式",
-      summary: "掌握 collections、bisect、heapq、@functools.cache 与国内大厂笔试 ACM 输入输出。",
+      title: "常用标准库 + ACM 模式",
+      summary: "掌握 collections、bisect、heapq、@functools.cache 与国内笔试常用的 ACM 输入输出。",
       days: [
         {
           day: "Day 8",
           short: "collections",
-          topic: "collections 三剑客：deque / Counter / defaultdict",
+          topic: "collections 常用容器：deque / Counter / defaultdict",
           points: ["deque.popleft() O(1) 替代 list.pop(0)", "Counter 词频统计与比较", "defaultdict(list/int) 建图分组免判空"],
           diffs: [
             "队列：C 写 BFS 需手写循环数组队列（维护 `front`/`rear`）；Python 直接 `from collections import deque`，`append` 入队、`popleft()` 出队均 O(1)。",
@@ -650,7 +650,7 @@ cnt = Counter(s)
 # 3. 建邻接表免判空
 graph = defaultdict(list)
 graph[u].append(v)`,
-          watchout: "写 BFS 千万别图省事用普通列表 `q.pop(0)`，那是 O(n) 的，大数据量必超时！一律用 `deque.popleft()`。"
+          watchout: "写 BFS 不要用普通列表的 `q.pop(0)`，它是 O(n) 的，数据一大容易超时；统一用 `deque.popleft()`。"
         },
         {
           day: "Day 9",
@@ -715,16 +715,16 @@ largest = -heapq.heappop(max_h)
 
 # 3. 合并 K 个链表（LC 23）防 ListNode 不可比较
 heapq.heappush(h, (node.val, idx, node))`,
-          watchout: "永远记住两句话：① `heapq` 是小顶堆（大顶堆取负）；② 堆里放自定义对象一定加唯一序号 `idx` 垫在中间！"
+          watchout: "使用时留意两点：① `heapq` 默认是小顶堆（大顶堆存负数）；② 堆里放自定义对象时，中间加个唯一序号 `idx` 避免比较对象本身。"
         },
         {
           day: "Day 11",
           short: "递归/@cache",
           topic: "递归、@functools.cache 与二叉树入门",
-          points: ["@cache 记忆化搜索神器", "sys.setrecursionlimit(10**6)", "二叉树递归思维起步"],
+          points: ["@cache 记忆化搜索", "sys.setrecursionlimit(10**6)", "二叉树递归起步"],
           diffs: [
-            "C 写记忆化递归要手动开全局 `memo[]` 数组 + `memset(memo, -1, ...)` + 每次查表/存表；Python 在函数头上加一行 `@cache`，自动缓存所有参数返回值！",
-            "这是 Python 刷 DP 最大的降维打击：先写清晰直白的「递归 + `@cache`」，跑通后再转递推数组，学习门槛比 C/C++ 低十倍。",
+            "C 写记忆化递归要手动开 `memo[]` 数组、`memset` 初始化并自己查表存表；Python 在函数头上加一行 `@cache`，会自动缓存参数对应的返回值。",
+            "写 DP 时这个方法很有用：可以先写比较直白的「递归 + `@cache`」，确认状态定义和转移没问题后，再改成递推数组。",
             "C 递归深度受系统栈大小限制；Python 默认限制仅 1000 层，写深树/深图 DFS 前加 `sys.setrecursionlimit(10**6)`。"
           ],
           cCode: `// C 手动记忆化递归（爬楼梯）
@@ -803,7 +803,7 @@ for (int i = 0; i < n; i++) {
 total = sum(nums)            # C 层执行，极快
 mx = max(nums)               # C 层执行，极快
 squares = [x * x for x in nums]  # 列表推导比 append 循环快`,
-          watchout: "检验通关标准：看到一道 Easy 题，能在脑中直接浮现 Python 代码，不再先想 C 再逐句翻译！"
+          watchout: "阶段一结束后，做到看到 Easy 题能直接用 Python 写出思路，不用先在脑子里写 C 再逐句翻译就够了。"
         }
       ]
     },
@@ -817,29 +817,29 @@ squares = [x * x for x in nums]  # 列表推导比 append 循环快`,
     {
       week: 4,
       stage: "阶段二 · 专题攻坚",
-      title: "链表深度攻坚、单调栈与 LRU",
-      summary: "彻底拿捏链表指针变换、单调栈母题，以及开发岗面试第 1 高频手写题 LRU 缓存。",
+      title: "链表、单调栈与 LRU",
+      summary: "重点练习链表指针操作、单调栈，以及面试高频的手写 LRU 缓存。",
       days: []
     },
     {
       week: 5,
       stage: "阶段二 · 专题攻坚",
-      title: "二叉树全通关",
-      summary: "吃透递归自顶向下/自底向上、BST 性质、最近公共祖先与最大路径和等大厂经典题。",
+      title: "二叉树",
+      summary: "练习递归自顶向下/自底向上、BST 性质、最近公共祖先与最大路径和等经典题。",
       days: []
     },
     {
       week: 6,
       stage: "阶段二 · 专题攻坚",
       title: "二分进阶、贪心、堆与手写排序",
-      summary: "掌握旋转数组二分、二分答案、对顶堆，并能白板手写随机化快排与归并排序。",
+      summary: "掌握旋转数组二分、二分答案、对顶堆，以及手写随机化快排与归并排序。",
       days: []
     },
     {
       week: 7,
       stage: "阶段二 · 专题攻坚",
-      title: "回溯搜索全通关",
-      summary: "统一排列/组合/子集/切割/棋盘搜索模板，牢记同层去重与 res.append(path[:]) 拷贝。",
+      title: "回溯搜索",
+      summary: "整理排列/组合/子集/切割/棋盘的通用写法，注意同层去重与 res.append(path[:]) 拷贝。",
       days: []
     },
     {
@@ -853,7 +853,7 @@ squares = [x * x for x in nums]  # 列表推导比 append 循环快`,
       week: 9,
       stage: "阶段二 · 专题攻坚",
       title: "动态规划（上）：线性、背包与子序列",
-      summary: "利用 Python @cache 先秒懂状态定义与转移，再平滑过渡到递推数组与空间压缩。",
+      summary: "可以先用 Python @cache 理清状态定义和转移，再改写成递推数组和空间压缩。",
       days: []
     },
     {
@@ -887,7 +887,7 @@ squares = [x * x for x in nums]  # 列表推导比 append 循环快`,
 
     { id: 189, title: "轮转数组", slug: "rotate-array", diff: "Medium", week: 1, day: "Day 2", cat: "普通数组", hot100: true, tip: "三次翻转或切片原地赋值 nums[:] = nums[-k:] + nums[:-k]" },
     { id: 55, title: "跳跃游戏", slug: "jump-game", diff: "Medium", week: 1, day: "Day 2", cat: "贪心算法", hot100: true, tip: "维护最远可达下标 mx，用 enumerate(nums) 一遍扫描" },
-    { id: 118, title: "杨辉三角", slug: "pascals-triangle", diff: "Easy", week: 1, day: "Day 2", cat: "动态规划", hot100: true, tip: "练二维 list 构造，避开 [[0]*n]*m 浅拷贝大坑" },
+    { id: 118, title: "杨辉三角", slug: "pascals-triangle", diff: "Easy", week: 1, day: "Day 2", cat: "动态规划", hot100: true, tip: "练二维 list 构造，注意避开 [[0]*n]*m 浅拷贝问题" },
     { id: 121, title: "买卖股票的最佳时机", slug: "best-time-to-buy-and-sell-stock", diff: "Easy", week: 1, day: "Day 2", cat: "贪心算法", hot100: true, tip: "维护历史最低价 min_price = math.inf，单遍更新最大利润" },
 
     { id: 20, title: "有效的括号", slug: "valid-parentheses", diff: "Easy", week: 1, day: "Day 3", cat: "栈", hot100: true, tip: "dict 存右括号到左括号映射 + list 当栈" },
@@ -895,21 +895,21 @@ squares = [x * x for x in nums]  # 列表推导比 append 循环快`,
 
     { id: 1, title: "两数之和", slug: "two-sum", diff: "Easy", week: 1, day: "Day 4", cat: "哈希", hot100: true, tip: "enumerate(nums) + dict 记录值到下标映射" },
     { id: 128, title: "最长连续序列", slug: "longest-consecutive-sequence", diff: "Medium", week: 1, day: "Day 4", cat: "哈希", hot100: true, tip: "转 set 后只从 x - 1 not in s 的起点向后枚举，保证 O(n)" },
-    { id: 160, title: "相交链表", slug: "intersection-of-two-linked-lists", diff: "Easy", week: 1, day: "Day 4", cat: "链表", hot100: true, tip: "先写 set 版，再写浪漫双指针 pA = pA.next if pA else headB" },
+    { id: 160, title: "相交链表", slug: "intersection-of-two-linked-lists", diff: "Easy", week: 1, day: "Day 4", cat: "链表", hot100: true, tip: "先写 set 版，再写双指针 pA = pA.next if pA else headB（O(1) 空间）" },
 
     { id: 56, title: "合并区间", slug: "merge-intervals", diff: "Medium", week: 1, day: "Day 5", cat: "普通数组", hot100: true, tip: "intervals.sort(key=lambda x: x[0]) 后逐个比较 ans[-1][1]" },
     { id: 75, title: "颜色分类", slug: "sort-colors", diff: "Medium", week: 1, day: "Day 5", cat: "技巧", hot100: true, tip: "荷兰国旗三指针 p0 / i / p2，原地一次遍历" },
     { id: 53, title: "最大子数组和", slug: "maximum-subarray", diff: "Medium", week: 1, day: "Day 5", cat: "普通数组", hot100: true, tip: "Kadane 算法：cur = max(x, cur + x)" },
 
-    { id: 155, title: "最小栈", slug: "min-stack", diff: "Medium", week: 1, day: "Day 6", cat: "栈", hot100: true, tip: "栈元素存元组 (val, cur_min)，类封装极简实现" },
-    { id: 206, title: "反转链表", slug: "reverse-linked-list", diff: "Easy", week: 1, day: "Day 6", cat: "链表", hot100: true, tip: "迭代三指针 prev/cur/nxt + 递归写法都要滚瓜烂熟" },
+    { id: 155, title: "最小栈", slug: "min-stack", diff: "Medium", week: 1, day: "Day 6", cat: "栈", hot100: true, tip: "栈元素存元组 (val, cur_min)，类封装比较简洁" },
+    { id: 206, title: "反转链表", slug: "reverse-linked-list", diff: "Easy", week: 1, day: "Day 6", cat: "链表", hot100: true, tip: "迭代三指针 prev/cur/nxt 和递归写法都建议熟练掌握" },
     { id: 21, title: "合并两个有序链表", slug: "merge-two-sorted-lists", diff: "Easy", week: 1, day: "Day 6", cat: "链表", hot100: true, tip: "虚拟头节点 dummy = ListNode(0) 避免分类讨论头指针" },
     { id: 141, title: "环形链表", slug: "linked-list-cycle", diff: "Easy", week: 1, day: "Day 6", cat: "链表", hot100: true, tip: "Floyd 快慢指针 while fast and fast.next:" },
 
     // ==================== WEEK 2 (12 Hot 100) ====================
     { id: 102, title: "二叉树的层序遍历", slug: "binary-tree-level-order-traversal", diff: "Medium", week: 2, day: "Day 8", cat: "二叉树", hot100: true, tip: "collections.deque + for _ in range(len(q)) 按层弹出" },
     { id: 438, title: "找到字符串中所有字母异位词", slug: "find-all-anagrams-in-a-string", diff: "Medium", week: 2, day: "Day 8", cat: "滑动窗口", hot100: true, tip: "定长滑动窗口 + Counter 或长度为 26 的数组计数" },
-    { id: 994, title: "腐烂的橘子", slug: "rotting-oranges", diff: "Medium", week: 2, day: "Day 8", cat: "图论", hot100: true, tip: "多源 BFS 经典母题：所有初始烂橘子一起入 deque" },
+    { id: 994, title: "腐烂的橘子", slug: "rotting-oranges", diff: "Medium", week: 2, day: "Day 8", cat: "图论", hot100: true, tip: "经典多源 BFS：所有初始烂橘子一起入 deque" },
 
     { id: 35, title: "搜索插入位置", slug: "search-insert-position", diff: "Easy", week: 2, day: "Day 9", cat: "二分查找", hot100: true, tip: "手写 lower_bound 闭区间模板，对照 bisect_left 验证" },
     { id: 34, title: "在排序数组中查找元素的第一个和最后一个位置", slug: "find-first-and-last-position-of-element-in-sorted-array", diff: "Medium", week: 2, day: "Day 9", cat: "二分查找", hot100: true, tip: "两次调用 lower_bound(target) 与 lower_bound(target + 1) - 1" },
@@ -950,8 +950,8 @@ squares = [x * x for x in nums]  # 列表推导比 append 循环快`,
     { id: 23, title: "合并 K 个升序链表", slug: "merge-k-sorted-lists", diff: "Hard", week: 4, cat: "链表", hot100: true, tip: "heapq 存 (node.val, idx, node) 避开 ListNode 不可比较报错！" },
     { id: 146, title: "LRU 缓存", slug: "lru-cache", diff: "Medium", week: 4, cat: "链表", hot100: true, tip: "开发面第 1 高频！务必手写哈希表 + 环形哨兵双向链表" },
     { id: 394, title: "字符串解码", slug: "decode-string", diff: "Medium", week: 4, cat: "栈", hot100: true, tip: "遇到 '[' 压栈 (prev_str, k)，遇到 ']' 弹栈拼接" },
-    { id: 739, title: "每日温度", slug: "daily-temperatures", diff: "Medium", week: 4, cat: "栈", hot100: true, tip: "单调栈母题：栈内存下标，遇更大值弹栈算下标差" },
-    { id: 84, title: "柱状图中最大的矩形", slug: "largest-rectangle-in-histogram", diff: "Hard", week: 4, cat: "栈", hot100: true, tip: "首尾加哨兵 [0] + heights + [0]，单调递增栈秒杀" },
+    { id: 739, title: "每日温度", slug: "daily-temperatures", diff: "Medium", week: 4, cat: "栈", hot100: true, tip: "经典单调栈：栈内存下标，遇更大值弹栈算下标差" },
+    { id: 84, title: "柱状图中最大的矩形", slug: "largest-rectangle-in-histogram", diff: "Hard", week: 4, cat: "栈", hot100: true, tip: "首尾加哨兵 [0] + heights + [0]，单调递增栈处理边界更干净" },
     { id: 227, title: "基本计算器 II", slug: "basic-calculator-ii", diff: "Medium", week: 4, cat: "栈", hot100: false, tip: "开发面高频模拟！注意负数除法用 int(stack.pop() / num)" },
     { id: 232, title: "用栈实现队列", slug: "implement-queue-using-stacks", diff: "Easy", week: 4, cat: "栈", hot100: false, tip: "双栈倒腾，均摊复杂度 O(1)，面试常问复杂度分析" },
 
@@ -981,7 +981,7 @@ squares = [x * x for x in nums]  # 列表推导比 append 循环快`,
     { id: 287, title: "寻找重复数", slug: "find-the-duplicate-number", diff: "Medium", week: 6, cat: "技巧", hot100: true, tip: "等价于 LC 142 环形链表 II（i -> nums[i]）" },
     { id: 912, title: "排序数组（手写快排/归并）", slug: "sort-an-array", diff: "Medium", week: 6, cat: "排序手写", hot100: false, tip: "开发面必考手写排序！随机化三路快排防重复元素退化 O(n^2)" },
     { id: 179, title: "最大数", slug: "largest-number", diff: "Medium", week: 6, cat: "排序手写", hot100: false, tip: "functools.cmp_to_key 自定义比较器，注意全 0 特判" },
-    { id: 875, title: "爱吃香蕉的珂珂", slug: "koko-eating-bananas", diff: "Medium", week: 6, cat: "二分查找", hot100: false, tip: "二分答案经典母题，套 lower_bound 模板秒解" },
+    { id: 875, title: "爱吃香蕉的珂珂", slug: "koko-eating-bananas", diff: "Medium", week: 6, cat: "二分查找", hot100: false, tip: "二分答案代表题，直接套 lower_bound 模板" },
 
     // ==================== WEEK 7 (8 Hot 100 + 2 Dev) ====================
     { id: 46, title: "全排列", slug: "permutations", diff: "Medium", week: 7, cat: "回溯", hot100: true, tip: "用 used 布尔数组标记已选元素，res.append(path[:])" },
@@ -998,7 +998,7 @@ squares = [x * x for x in nums]  # 列表推导比 append 循环快`,
     // ==================== WEEK 8 (3 Hot 100 + 4 Dev) ====================
     { id: 200, title: "岛屿数量", slug: "number-of-islands", diff: "Medium", week: 8, cat: "图论", hot100: true, tip: "网格 DFS/BFS 淹没沉岛，方向数组 ((0,1),(0,-1),(1,0),(-1,0))" },
     { id: 207, title: "课程表", slug: "course-schedule", diff: "Medium", week: 8, cat: "图论", hot100: true, tip: "Kahn 拓扑排序（BFS + 入度数组）或三色标记 DFS 判环" },
-    { id: 208, title: "实现 Trie (前缀树)", slug: "implement-trie-prefix-tree", diff: "Medium", week: 8, cat: "图论", hot100: true, tip: "节点类用 children: dict + is_end: bool，Python 写起来超优雅" },
+    { id: 208, title: "实现 Trie (前缀树)", slug: "implement-trie-prefix-tree", diff: "Medium", week: 8, cat: "图论", hot100: true, tip: "节点类用 children: dict + is_end: bool，Python 写起来比较简洁" },
     { id: 695, title: "岛屿的最大面积", slug: "max-area-of-island", diff: "Medium", week: 8, cat: "图论", hot100: false, tip: "在 LC 200 基础上让 dfs 返回连通块大小" },
     { id: 210, title: "课程表 II", slug: "course-schedule-ii", diff: "Medium", week: 8, cat: "图论", hot100: false, tip: "Kahn 拓扑排序直接返回出队序列 order" },
     { id: 684, title: "冗余连接", slug: "redundant-connection", diff: "Medium", week: 8, cat: "图论", hot100: false, tip: "并查集模板入门题：第一条 union 返回 False 的边即答案" },
@@ -1007,11 +1007,11 @@ squares = [x * x for x in nums]  # 列表推导比 append 循环快`,
     // ==================== WEEK 9 (8 Hot 100 + 1 Dev) ====================
     { id: 198, title: "打家劫舍", slug: "house-robber", diff: "Medium", week: 9, cat: "动态规划", hot100: true, tip: "先写 @cache 递归选/不选，再压缩成 O(1) 滚动变量 f0, f1" },
     { id: 279, title: "完全平方数", slug: "perfect-squares", diff: "Medium", week: 9, cat: "动态规划", hot100: true, tip: "完全背包模型，物品为 1, 4, 9, ..." },
-    { id: 322, title: "零钱兑换", slug: "coin-change", diff: "Medium", week: 9, cat: "动态规划", hot100: true, tip: "完全背包高频母题：dp = [math.inf] * (amount + 1), dp[0] = 0" },
+    { id: 322, title: "零钱兑换", slug: "coin-change", diff: "Medium", week: 9, cat: "动态规划", hot100: true, tip: "完全背包经典题：dp = [math.inf] * (amount + 1), dp[0] = 0" },
     { id: 139, title: "单词拆分", slug: "word-break", diff: "Medium", week: 9, cat: "动态规划", hot100: true, tip: "wordSet = set(wordDict) 加速查找 + 一维 DP / @cache" },
     { id: 300, title: "最长递增子序列", slug: "longest-increasing-subsequence", diff: "Medium", week: 9, cat: "动态规划", hot100: true, tip: "O(n^2) DP + 贪心 + bisect_left 维护末尾数组 O(n log n)" },
     { id: 152, title: "乘积最大子数组", slug: "maximum-product-subarray", diff: "Medium", week: 9, cat: "动态规划", hot100: true, tip: "负负得正！同时维护以当前结尾的 cur_max 和 cur_min" },
-    { id: 416, title: "分割等和子集", slug: "partition-equal-subset-sum", diff: "Medium", week: 9, cat: "动态规划", hot100: true, tip: "0-1 背包母题，一维滚动数组注意内层容量必须倒序遍历！" },
+    { id: 416, title: "分割等和子集", slug: "partition-equal-subset-sum", diff: "Medium", week: 9, cat: "动态规划", hot100: true, tip: "0-1 背包经典题，一维滚动数组注意内层容量倒序遍历" },
     { id: 32, title: "最长有效括号", slug: "longest-valid-parentheses", diff: "Hard", week: 9, cat: "动态规划", hot100: true, tip: "栈底压入哨兵 -1 存最后一个未匹配右括号下标，简洁高效" },
     { id: 213, title: "打家劫舍 II", slug: "house-robber-ii", diff: "Medium", week: 9, cat: "动态规划", hot100: false, tip: "环形拆成 max(rob(nums[:-1]), rob(nums[1:])) 复用 LC 198" },
 
@@ -1019,7 +1019,7 @@ squares = [x * x for x in nums]  # 列表推导比 append 循环快`,
     { id: 62, title: "不同路径", slug: "unique-paths", diff: "Medium", week: 10, cat: "多维动态规划", hot100: true, tip: "二维网格 DP 入门，也可直接 math.comb(m + n - 2, m - 1)" },
     { id: 64, title: "最小路径和", slug: "minimum-path-sum", diff: "Medium", week: 10, cat: "多维动态规划", hot100: true, tip: "dp[i][j] = min(dp[i-1][j], dp[i][j-1]) + grid[i][j]" },
     { id: 5, title: "最长回文子串", slug: "longest-palindromic-substring", diff: "Medium", week: 10, cat: "多维动态规划", hot100: true, tip: "中心扩展法（枚举奇数中心与偶数中心）O(1) 空间且好写" },
-    { id: 1143, title: "最长公共子序列", slug: "longest-common-subsequence", diff: "Medium", week: 10, cat: "多维动态规划", hot100: true, tip: "二维序列 DP 母题，注意 dp 表开 (m+1) x (n+1) 省边界判断" },
+    { id: 1143, title: "最长公共子序列", slug: "longest-common-subsequence", diff: "Medium", week: 10, cat: "多维动态规划", hot100: true, tip: "二维序列 DP 经典题，dp 表开 (m+1) x (n+1) 省去边界判断" },
     { id: 72, title: "编辑距离", slug: "edit-distance", diff: "Medium", week: 10, cat: "多维动态规划", hot100: true, tip: "增/删/改三种状态转移，先写 @cache(i, j) 5 分钟搞懂！" },
     { id: 460, title: "LFU 缓存", slug: "lfu-cache", diff: "Hard", week: 10, cat: "设计题", hot100: false, tip: "巩固双向链表设计能力：freq_to_list + key_to_node + min_freq" }
   ],
@@ -1044,7 +1044,7 @@ squares = [x * x for x in nums]  # 列表推导比 append 循环快`,
 
   pitfalls: [
     {
-      title: "1. 二维数组浅拷贝大坑",
+      title: "1. 二维数组浅拷贝问题",
       bad: "dp = [[0] * n] * m  # 所有行共享同一引用！改一行全改",
       good: "dp = [[0] * n for _ in range(m)]  # 每行独立新建列表",
       why: "乘号 `* m` 只是把同一个列表对象的引用复制了 m 份。"
@@ -1342,10 +1342,10 @@ def dijkstra(n: int, graph: dict[int, list[tuple[int, int]]], start: int) -> lis
     {
       id: "dp",
       cat: "动态规划",
-      title: "Python 独门捷径：@cache 记忆化搜索",
+      title: "@cache 记忆化搜索（LC 72）",
       code: `from functools import cache
 
-# 例：编辑距离 LC 72（写完记忆化再改递推，10 倍降维打击）
+# 例：编辑距离 LC 72（先写记忆化确认状态转移，再按需改递推）
 def min_distance(word1: str, word2: str) -> int:
     @cache
     def dfs(i: int, j: int) -> int:
@@ -1361,7 +1361,7 @@ def min_distance(word1: str, word2: str) -> int:
     {
       id: "qsort",
       cat: "开发手写",
-      title: "随机化三路快排（LC 912 面试必背）",
+      title: "随机化三路快排（LC 912）",
       code: `import random
 
 def quick_sort(nums: list[int], l: int, r: int) -> None:
@@ -1385,7 +1385,7 @@ def quick_sort(nums: list[int], l: int, r: int) -> None:
     {
       id: "lru",
       cat: "开发手写",
-      title: "手写双向链表 + 哈希表 LRU（LC 146 面试王牌）",
+      title: "手写双向链表 + 哈希表 LRU（LC 146）",
       code: `class DNode:
     __slots__ = ("key", "val", "prev", "next")
     def __init__(self, key: int = 0, val: int = 0):

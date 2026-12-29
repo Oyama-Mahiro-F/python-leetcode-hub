@@ -1123,8 +1123,10 @@ select:focus { border-color: var(--indigo); }
 }
 .note-drawer textarea {
   width: 100%;
-  min-height: 86px;
-  resize: vertical;
+  min-height: 76px;
+  resize: none;
+  overflow: hidden;
+  display: block;
   background: var(--surface-code);
   color: var(--text);
   border: 1px solid var(--border);
@@ -1132,8 +1134,9 @@ select:focus { border-color: var(--indigo); }
   padding: 10px 12px;
   font-family: var(--font-mono);
   font-size: 13px;
-  line-height: 1.55;
+  line-height: 1.6;
   outline: none;
+  transition: border-color 0.15s ease;
 }
 .note-drawer textarea:focus { border-color: var(--indigo); }
 .note-footer {

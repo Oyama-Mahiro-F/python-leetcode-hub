@@ -214,6 +214,21 @@
       </div>`;
   }
 
+  function autoResizeTextarea(ta) {
+    if (!ta) return;
+    ta.style.height = "auto";
+    // +2px accounts for top+bottom border under box-sizing: border-box
+    ta.style.height = `${Math.max(76, ta.scrollHeight + 2)}px`;
+  }
+
+  function resizeAllVisibleNotes() {
+    document.querySelectorAll(".note-drawer:not(.hidden) textarea").forEach(autoResizeTextarea);
+  }
+
+  window.addEventListener("resize", () => {
+    resizeAllVisibleNotes();
+  });
+
   function showToast(msg) {
     const container = document.getElementById("toast-container");
     const el = document.createElement("div");
@@ -284,6 +299,7 @@
       const hiding = !menuEl.classList.contains("hide");
       menuEl.classList.toggle("hide", hiding);
       mainEl.classList.toggle("full", hiding);
+      setTimeout(resizeAllVisibleNotes, 420);
     }
   });
 
@@ -293,6 +309,7 @@
     } else {
       menuEl.classList.add("hide");
       mainEl.classList.add("full");
+      setTimeout(resizeAllVisibleNotes, 420);
     }
   });
 
@@ -538,6 +555,7 @@
   };
 
   let openNotes = new Set();
+  let closedNotes = new Set();
   let selectedLessonByWeek = { 1: "Day 0", 2: "Day 8" };
 
   function renderWeekPills() {
@@ -718,7 +736,7 @@
         const isReview = Boolean(state.review[p.id]);
         const noteText = state.notes[p.id] || "";
         const hasNote = noteText.trim().length > 0;
-        const noteOpen = openNotes.has(p.id);
+        const noteOpen = (hasNote && !closedNotes.has(p.id)) || openNotes.has(p.id);
         return `
           <article class="problem-card ${isDone ? "is-done" : ""}">
             <div class="problem-row">
@@ -748,21 +766,24 @@
                   ${isReview ? "★ 已标二刷" : "☆ 二刷"}
                 </button>
                 <button class="action-chip ${hasNote ? "has-note" : ""}" data-toggle-note="${p.id}">
-                  📝 笔记${hasNote ? " ●" : ""}
+                  ${noteOpen ? "📝 收起笔记" : `📝 笔记${hasNote ? " ●" : ""}`}
                 </button>
               </div>
             </div>
 
             <div class="note-drawer ${noteOpen ? "" : "hidden"}" id="note-drawer-${p.id}">
-              <textarea data-note-input="${p.id}" placeholder="记录思路、时间/空间复杂度、边界坑点或 Python 精简写法...">${escapeHtml(noteText)}</textarea>
+              <textarea rows="3" data-note-input="${p.id}" placeholder="记录思路、时间/空间复杂度、边界坑点或 Python 精简写法...">${escapeHtml(noteText)}</textarea>
               <div class="note-footer">
-                <span>输入即自动保存至本地</span>
+                <span>输入即自动保存并随行数自适应展开</span>
                 ${isDone ? `<span>最近打卡：${state.done[p.id]}</span>` : ""}
               </div>
             </div>
           </article>`;
       })
       .join("");
+
+    // Auto-expand all initially visible note textareas to fit their full content
+    resizeAllVisibleNotes();
 
     listEl.querySelectorAll("[data-toggle-done]").forEach((btn) => {
       btn.addEventListener("click", () => toggleDone(Number(btn.dataset.toggleDone)));
@@ -773,9 +794,24 @@
     listEl.querySelectorAll("[data-toggle-note]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = Number(btn.dataset.toggleNote);
-        if (openNotes.has(id)) openNotes.delete(id);
-        else openNotes.add(id);
-        document.getElementById(`note-drawer-${id}`).classList.toggle("hidden");
+        const drawer = document.getElementById(`note-drawer-${id}`);
+        const ta = drawer.querySelector("textarea");
+        const hasNote = (state.notes[id] || "").trim().length > 0;
+        const currentlyOpen = !drawer.classList.contains("hidden");
+
+        if (currentlyOpen) {
+          drawer.classList.add("hidden");
+          openNotes.delete(id);
+          if (hasNote) closedNotes.add(id);
+          btn.textContent = `📝 笔记${hasNote ? " ●" : ""}`;
+        } else {
+          drawer.classList.remove("hidden");
+          closedNotes.delete(id);
+          openNotes.add(id);
+          btn.textContent = "📝 收起笔记";
+          autoResizeTextarea(ta);
+          if (!hasNote) ta.focus();
+        }
       });
     });
     listEl.querySelectorAll("[data-note-input]").forEach((ta) => {
@@ -783,6 +819,10 @@
         const id = Number(ta.dataset.noteInput);
         state.notes[id] = ta.value;
         saveState();
+        autoResizeTextarea(ta);
+        const hasNote = ta.value.trim().length > 0;
+        const btn = listEl.querySelector(`[data-toggle-note="${id}"]`);
+        if (btn) btn.classList.toggle("has-note", hasNote);
       });
     });
   }

@@ -152,9 +152,11 @@
                 <p class="lesson-sec-desc">${formatInlineCode(sec.desc)}</p>
                 ${
                   sec.table
-                    ? `<div class="table-wrap" style="margin-bottom:12px;">
+                    ? (() => {
+                        const headers = sec.tableHeaders || ["Python range 写法", "实际生成的序列", "等价的 C 语言 for 循环"];
+                        return `<div class="table-wrap" style="margin-bottom:12px;">
                         <table class="data-table">
-                          <thead><tr><th>Python range 写法</th><th>实际生成的序列</th><th>等价的 C 语言 for 循环</th></tr></thead>
+                          <thead><tr>${headers.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead>
                           <tbody>
                             ${sec.table
                               .map(
@@ -164,7 +166,8 @@
                               .join("")}
                           </tbody>
                         </table>
-                      </div>`
+                      </div>`;
+                      })()
                     : ""
                 }
                 <div class="compare-grid">
@@ -892,14 +895,14 @@
           <div class="panel-header">
             <div>
               <h2>Python 零基础起步 → Week 2 每日语法精讲（对照 C 语言）</h2>
-              <p class="panel-sub">完全没写过 Python 请先从 <strong>Day 0（变量/分支/循环/数组/函数）</strong> 读起，再按 Day 1 ~ Day 12 每天学一块 + 刷对应 Hot 100</p>
+              <p class="panel-sub">完全没写过 Python 请先从 <strong>Day 0（变量/分支/循环/数组/函数/哈希表）</strong> 读起，再按 Day 1 ~ Day 12 每天学一块 + 刷对应 Hot 100</p>
             </div>
           </div>
           <div class="week-pills" style="margin-bottom:6px;">
             ${lessons
               .map(
                 (l, idx) =>
-                  `<button class="pill ${idx === activeDailyIdx ? "active" : ""}" data-daily-idx="${idx}">${l.day === "Day 0" ? "🚀 Day 0 · 零基础必看" : escapeHtml(l.day)}</button>`
+                  `<button class="pill ${idx === activeDailyIdx ? "active" : ""}" data-daily-idx="${idx}">${l.day === "Day 0" ? "🚀 Day 0 · 零基础必看" : `${escapeHtml(l.day)}${l.short ? " · " + escapeHtml(l.short) : ""}`}</button>`
               )
               .join("")}
           </div>

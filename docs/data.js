@@ -13,16 +13,18 @@ window.HUB_DATA = {
       days: [
         {
           day: "Day 0",
-          topic: "零基础必看：变量、分支、循环、数组、函数",
+          short: "零基础必看",
+          topic: "零基础必看：变量、分支、循环、数组、函数、哈希表",
           points: [
             "变量定义、基本类型与 print 输出",
             "if / elif / else 缩进与逻辑运算",
             "for / while 循环与彻底搞懂 range()",
             "数组（list）创建、读写、增删与遍历",
-            "函数 def 定义与看懂力扣 class Solution"
+            "函数 def 定义与看懂力扣 class Solution",
+            "哈希表（dict 字典 & set 集合）零基础入门"
           ],
           diffs: [
-            "这是专门为**完全没写过 Python、但学过 C 语言**的同学准备的 0 基础起步课。把下面 5 个模块敲一遍，你就能看懂并写出基础 Python 程序了！",
+            "这是专门为**完全没写过 Python、但学过 C 语言**的同学准备的 0 基础起步课。把下面 6 个模块敲一遍，你就能看懂并写出基础 Python 刷题代码了！",
             "本地已同步生成可运行的练手脚本：`python_leetcode/week01_syntax/day00_python_basics.py`，强烈建议边看边运行改数字。"
           ],
           sections: [
@@ -178,12 +180,46 @@ class Solution:             # 力扣规定把函数放进 Solution 类里
             if x > mx:
                 mx = x
         return mx`
+            },
+            {
+              title: "模块 6：哈希表（Python 的 dict 字典 & set 集合）零基础入门",
+              desc: "C 语言里没有内置哈希表，遇到“查一个数出现过没有 / 统计每个数出现了几次”往往束手无策；而 Python **原生自带两种哈希表**，增删查平均都是 **O(1)**，是刷力扣 Hot 100 最强神器！① **`dict`（字典）**：存 `键 -> 值` 映射（花括号 `{}`），像“可以用任意整数、负数、字符串当下标的超级数组”；② **`set`（集合）**：只存不重复的键，用来 O(1) 判重或查找。",
+              cCode: `// C 语言无内置哈希表：
+// 只能用普通数组做小范围非负整数计数（遇到负数或 10^9 就爆了）
+int cnt[1005] = {0};
+cnt[7]++;
+if (cnt[7] > 0) {
+    printf("7 出现了 %d 次\\n", cnt[7]);
+}
+// 想在无序数组里查某个数是否存在，只能写 O(n) 循环遍历`,
+              pyCode: `# 1. 哈希映射 dict（键值对）：花括号 {}
+cnt = {}                    # 创建空字典（哈希表）
+cnt[7] = 1                  # 存：键 7 -> 值 1
+cnt[-999999] = 2            # 负数、超大数、字符串都能当键！
+cnt["cat"] = 5
+
+# 查：用 in 判断键存不存在（O(1)）；用 get(键, 默认值) 安全取值不报错
+if 7 in cnt:
+    print("7 出现次数:", cnt[7])
+n = cnt.get("dog", 0)       # "dog" 不存在，返回 0 而不报错
+
+# 统计数组每个数出现次数（刷题最常用 2 行！）
+freq = {}
+for x in [3, 2, 3]:
+    freq[x] = freq.get(x, 0) + 1   # -> {3: 2, 2: 1}
+
+# 2. 哈希集合 set（只存键、自动去重）
+seen = set()                # 注意：空集合写 set()，不能写 {}！
+seen.add(10)                # 插入 O(1)
+if 10 in seen:              # 查找 O(1)（比 list 的 O(n) 快得多！）
+    print("10 在集合里")`
             }
           ],
-          watchout: "刚从 C 转过来只需先盯住 4 条铁律：① 靠 4 空格缩进分代码块，别敲 `{}` 和 `;`；② 没有 `i++`，一律 `i += 1`；③ `range(n)` 是 `0` 到 `n-1`；④ 整除用 `//` 而不是 `/`！"
+          watchout: "刚从 C 转过来只需先盯住 5 条铁律：① 靠 4 空格缩进分代码块，别敲 `{}` 和 `;`；② 没有 `i++`，一律 `i += 1`；③ `range(n)` 是 `0` 到 `n-1`；④ 整除用 `//` 而不是 `/`；⑤ 建空字典用 `{}`，建空集合必须用 `set()`！"
         },
         {
           day: "Day 1",
+          short: "运算符",
           topic: "运算符细节、真假值判空与双指针入门",
           points: ["// 向下取整 vs int(a/b) 向零取整", "if not nums 判空", "元组交换 a, b = b, a", "把 C 双指针翻译成 Python"],
           diffs: [
@@ -221,6 +257,7 @@ for i in range(n - 1, -1, -1):
         },
         {
           day: "Day 2",
+          short: "列表",
           topic: "列表 list 进阶：切片、推导式与二维数组",
           points: ["切片 nums[l:r] / nums[::-1]", "原地修改 nums[:] = ...", "列表推导式从 for 循环演变而来", "二维数组 [[0]*n for _ in range(m)]"],
           diffs: [
@@ -275,6 +312,7 @@ nums[:] = nums[-k:] + nums[:-k]`
         },
         {
           day: "Day 3",
+          short: "字符串/栈",
           topic: "字符串 str、元组 tuple 与栈入门",
           points: ["字符串定义、下标读取与不可变性", "ord()/chr() 与 ASCII 转换", "拼接用 ''.join(list)", "用 list 当栈（append/pop）"],
           diffs: [
@@ -326,43 +364,80 @@ is_empty = (not stk)        # 空列表即为 True`
         },
         {
           day: "Day 4",
-          topic: "哈希双雄 dict（字典）与 set（集合）",
-          points: ["dict 创建、存值、取值 get() 与遍历", "set 去重、增删与 O(1) 查找 in", "enumerate 同时取下标与值"],
+          short: "哈希表",
+          topic: "哈希表完全指南：dict（字典）与 set（集合）",
+          points: [
+            "哈希表原理与 dict/set 增删查改全操作",
+            "哪些类型能当 Key（tuple 行、list 不行）",
+            "Hot 100 三大哈希套路：配对查找 / 分组计数 / 集合判重"
+          ],
           diffs: [
-            "C 标准库没有哈希表（刷题常要手写或引入 uthash）；Python 原生内置 `dict`（键值对映射）和 `set`（不重复集合），增删查均为平均 O(1)。",
-            "访问不存在的 key 时 `d[k]` 会直接报错 `KeyError`；安全取值一律用 `d.get(k, 默认值)`，判断是否存在用 `if k in d:`。",
-            "`enumerate(nums)` 可以一次同时拿到下标和元素，是写哈希题（如两数之和）最舒服的遍历方式。"
+            "C 标准库没有哈希表（刷题常要手写开放寻址或引入 uthash）；Python 原生内置 **`dict`（哈希映射）** 和 **`set`（哈希集合）**，底层是开放寻址法哈希表，增删查均为平均 **O(1)**。",
+            "直接读不存在的键 `d[k]` 会抛 `KeyError`；安全取值一律用 `d.get(k, 0)`，判断存在用 `if k in d:`，安全删除用 `d.pop(k, None)` 或 `s.discard(x)`。",
+            "能放进 `dict` 的键或 `set` 的元素必须是**不可变（可哈希）**类型：`int`、`str`、`tuple` ✅；可变类型 `list`、`dict`、`set` ❌（需先转 `tuple(arr)`）。",
+            "`enumerate(nums)` 可以一次同时拿到下标和元素，搭配哈希表写力扣题极其丝滑。"
           ],
           sections: [
             {
-              title: "基础铺垫：dict 字典与 set 集合增删查改全演示",
-              desc: "把 `dict` 理解成“可以用任意数字/字符串当下标的超级数组”（花括号 `{键: 值}`）；把 `set` 理解成“只存键、自动去重的口袋”。",
+              title: "模块 1：哈希表（dict & set）常用操作与复杂度速查",
+              desc: "记住一个核心原则：**只要题目反复在问“某元素出现过没 / 对应下标或次数是多少”，第一时间把 `O(n)` 查找换成 `dict` 或 `set` 的 `O(1)` 哈希表！**",
+              tableHeaders: ["操作需求", "Python 哈希表写法", "时间复杂度"],
+              table: [
+                { expr: "新建空字典 / 空集合", result: "d = {}  /  s = set()", cEquiv: "O(1)" },
+                { expr: "插入 / 更新键值", result: "d[k] = v  /  s.add(x)", cEquiv: "平均 O(1)" },
+                { expr: "判断是否存在", result: "k in d  /  x in s", cEquiv: "平均 O(1)（list 为 O(n)）" },
+                { expr: "安全取值 / 计数 +1", result: "d.get(k, 0)  /  d[k] = d.get(k, 0) + 1", cEquiv: "平均 O(1)" },
+                { expr: "安全删除", result: "d.pop(k, None)  /  s.discard(x)", cEquiv: "平均 O(1)" },
+                { expr: "遍历字典键值对", result: "for k, v in d.items():", cEquiv: "O(n)" }
+              ],
               cCode: `// C 里只能用普通数组做有限范围映射（如 0~1000）
 int cnt[1005] = {0};
 cnt[42]++;
 if (cnt[42] > 0) { ... }
-// 遇到负数或大数（如 10^9）数组就开不了了！`,
-              pyCode: `# --- 1. dict 字典（任意整数/字符串/元组都能当 key！）---
+// 遇到负数、10^9 大数或字符串当键，数组就彻底开不了了！`,
+              pyCode: `# --- 1. dict 字典（任意不可变对象都能当 key！）---
 d = {}                      # 新建空字典
 d["apple"] = 3              # 存入键值对
-d[1000000000] = 1           # 超大数、负数都能直接存！
-val = d.get("banana", 0)    # 安全读取：不存在就返回 0（不报错）
-if "apple" in d:            # 判断 key 是否存在：平均 O(1)
+d[10**9] = 1                # 超大数、负数都能直接存！
+val = d.get("banana", 0)    # 安全读取：不存在就返回 0
+if "apple" in d:            # O(1) 判存在
     d["apple"] += 1
-for k, v in d.items():      # 遍历所有键值对
-    print(k, v)
+d.pop("apple", None)        # 安全删除（键不存在也不报错）
 
-# --- 2. set 集合（自动去重 + O(1) 判存在）---
-s = set()                   # 注意：空集合必须写 set()，{} 是空字典！
-s.add(10)                   # 添加
-s.discard(10)               # 安全删除（不存在也不报错）
-num_set = set([1, 2, 2, 3]) # 一行去重 -> {1, 2, 3}
-if 2 in num_set: ...        # 平均 O(1)`
+for k in d: ...             # 遍历所有 key
+for v in d.values(): ...    # 遍历所有 value
+for k, v in d.items(): ...  # 同时遍历 key 和 value
+
+# --- 2. set 集合（自动去重 + 集合运算）---
+s = set()                   # 空集合必须写 set()！
+s.add(10)
+s.discard(10)               # 安全删除
+a, b = {1, 2, 3}, {2, 3, 4}
+inter = a & b               # 交集 {2, 3}
+union = a | b               # 并集 {1, 2, 3, 4}
+diff  = a - b               # 差集 {1}`
             },
             {
-              title: "刷题实战：LC 1 两数之和（enumerate + dict）",
-              desc: "对比 C 暴力 O(n²)，Python 用 `dict` + `enumerate` 6 行做到 O(n)。",
-              cCode: `for (int i = 0; i < numsSize; i++) {
+              title: "模块 2：什么能当哈希表的 Key？（刷题高频报错点）",
+              desc: "因为哈希表要根据 Key 计算哈希值定位槽位，**Key 在存入后不能被修改**。所以 `int / str / tuple` 可以当 Key，`list` 不行（如 LC 49 字母异位词分组，要把 26 位计数列表转成 `tuple` 再当 Key）。",
+              cCode: `// C 若手写字符串/结构体哈希，要自己写 hash 函数和判等函数
+// 还要处理哈希冲突（拉链法或开放寻址）`,
+              pyCode: `# ✅ 合法 Key（不可变）：int, str, tuple
+mp = {}
+mp[42] = "ok"
+mp["eat"] = "ok"
+mp[(1, 0, 2)] = "ok"        # 元组可以当 Key！
+
+# ❌ 非法 Key（可变）：list 会报 TypeError: unhashable type: 'list'
+# mp[[1, 0, 2]] = "err"     # 报错！
+counts = [1, 0, 2]
+mp[tuple(counts)] = "ok"    # 转成 tuple 就完美解决！`
+            },
+            {
+              title: "模块 3：Hot 100 哈希表三大核心模板（LC 1 / 49 / 128）",
+              desc: "吃透下面这 3 段代码，力扣 80% 的哈希表题你都能直接套出 O(n) 最优解！",
+              cCode: `// C 两数之和（无哈希表时只能 O(n^2) 双重循环）
+for (int i = 0; i < numsSize; i++) {
     for (int j = i + 1; j < numsSize; j++) {
         if (nums[i] + nums[j] == target) {
             ans[0] = i; ans[1] = j;
@@ -370,18 +445,33 @@ if 2 in num_set: ...        # 平均 O(1)`
         }
     }
 }`,
-              pyCode: `seen = {}  # {数值: 下标}
-for i, x in enumerate(nums):  # i 是下标，x 是 nums[i]
-    need = target - x
-    if need in seen:          # O(1) 查找另一半是否出现过
-        return [seen[need], i]
-    seen[x] = i`
+              pyCode: `# 套路 1：查表配对（LC 1 两数之和，O(n)）
+seen = {}  # {数值: 下标}
+for i, x in enumerate(nums):
+    if target - x in seen:
+        return [seen[target - x], i]
+    seen[x] = i
+
+# 套路 2：按特征分组（LC 49 字母异位词分组）
+groups = {}
+for s in strs:
+    key = ''.join(sorted(s))  # "eat"/"tea" -> 统一键 "aet"
+    groups.setdefault(key, []).append(s)
+
+# 套路 3：set 判起点（LC 128 最长连续序列，O(n)）
+num_set = set(nums)
+for x in num_set:
+    if x - 1 not in num_set:  # 只从连续段起点往后数！
+        cur = x
+        while cur + 1 in num_set:
+            cur += 1`
             }
           ],
-          watchout: "两个高频小坑：① 建空集合必须写 `set()`，写 `{}` 建出来的是空字典；② `x in list` 是 O(n)，`x in set/dict` 才是 O(1)！"
+          watchout: "三个高频坑：① 建空集合必须写 `set()`，写 `{}` 是空字典；② `x in list` 是 O(n)，`x in set/dict` 才是 O(1)；③ `list` 不能当字典的 key，必须先转 `tuple(lst)`！"
         },
         {
           day: "Day 5",
+          short: "函数/排序",
           topic: "函数进阶、lambda 匿名函数与排序",
           points: ["看懂 lambda 是如何从 def 简写来的", "sort(key=lambda x: x[0]) 排序", "多返回值与嵌套函数 nonlocal"],
           diffs: [
@@ -437,6 +527,7 @@ int solve() {
         },
         {
           day: "Day 6",
+          short: "类/链表",
           topic: "轻量面向对象（对照 C struct）与链表",
           points: ["对照 C struct 理解 class / __init__ / self", "创建对象与点号访问 cur.next", "None 替代 NULL，虚拟头节点 dummy"],
           diffs: [
@@ -499,6 +590,7 @@ dummy = ListNode(0, head)`
         },
         {
           day: "Day 7",
+          short: "复盘",
           topic: "Week 1 复习日（去“C 味”自检）",
           points: ["脱离题解盲写本周卡壳的 5 道题", "对照自检表，把 C 风格代码重构成地道 Python"],
           diffs: [
@@ -527,6 +619,7 @@ for x in nums:
       days: [
         {
           day: "Day 8",
+          short: "collections",
           topic: "collections 三剑客：deque / Counter / defaultdict",
           points: ["deque.popleft() O(1) 替代 list.pop(0)", "Counter 词频统计与比较", "defaultdict(list/int) 建图分组免判空"],
           diffs: [
@@ -561,6 +654,7 @@ graph[u].append(v)`,
         },
         {
           day: "Day 9",
+          short: "二分",
           topic: "排序进阶与 bisect 二分模块",
           points: ["统一闭区间二分模板", "bisect_left / bisect_right 对照验证"],
           diffs: [
@@ -591,6 +685,7 @@ strs.sort(key=cmp_to_key(cmp))`,
         },
         {
           day: "Day 10",
+          short: "堆",
           topic: "堆与优先级队列 heapq",
           points: ["默认小顶堆，大顶堆存 -x", "堆中放对象需加序号 (val, idx, node) 防报错"],
           diffs: [
@@ -624,6 +719,7 @@ heapq.heappush(h, (node.val, idx, node))`,
         },
         {
           day: "Day 11",
+          short: "递归/@cache",
           topic: "递归、@functools.cache 与二叉树入门",
           points: ["@cache 记忆化搜索神器", "sys.setrecursionlimit(10**6)", "二叉树递归思维起步"],
           diffs: [
@@ -653,6 +749,7 @@ def dfs(n: int) -> int:
         },
         {
           day: "Day 12",
+          short: "ACM I/O",
           topic: "国内大厂笔试 ACM 模式 I/O",
           points: ["sys.stdin.read().split() 极速读入", "sys.stdin.readline() 逐行读入", "牛客 ACM 输入输出练习场通关"],
           diffs: [
@@ -687,6 +784,7 @@ for line in sys.stdin:
         },
         {
           day: "Day 13-14",
+          short: "性能验收",
           topic: "阶段一验收与 Python 性能意识",
           points: ["抽 8 道 Week 1~2 题目限时盲写", "掌握 Python 常数优化原则，正式进入专题攻坚"],
           diffs: [

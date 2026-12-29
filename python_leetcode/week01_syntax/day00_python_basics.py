@@ -176,10 +176,36 @@ def demo_5_functions():
     print("Solution.twoSumSimple([2,7,11,15], 9) =", sol.twoSumSimple([2, 7, 11, 15], 9))
 
 
+# =============================================================================
+# 6. 哈希表（Python 的 dict 字典 & set 集合）零基础入门
+# =============================================================================
+def demo_6_hash_table():
+    print("\n=== 6. 哈希表（dict 字典 & set 集合）===")
+
+    # 1) dict 字典：键值对映射，增删查平均 O(1)
+    freq = {}  # 空字典
+    for x in [3, 2, 3, -100, 3]:
+        # get(x, 0) 表示：如果 x 不在字典里，默认返回 0（防止 KeyError）
+        freq[x] = freq.get(x, 0) + 1
+    print("词频统计 dict:", freq)
+    print("3 是否在 freq 中:", 3 in freq, "99 是否在:", 99 in freq)
+
+    # 遍历字典键值对
+    for k, v in freq.items():
+        print(f"  数字 {k} 出现了 {v} 次")
+
+    # 2) set 集合：自动去重 + O(1) 判存在
+    seen = set()  # 注意：建空集合必须写 set()，{} 是空字典！
+    for x in [1, 2, 2, 3]:
+        seen.add(x)
+    print("去重后的 set:", seen, "2 是否在 seen 中:", 2 in seen)
+
+
 if __name__ == "__main__":
     demo_1_variables()
     demo_2_conditions()
     demo_3_loops()
     demo_4_lists()
     demo_5_functions()
+    demo_6_hash_table()
     print("\nDay 0 全部基础语法示例运行完毕！")
